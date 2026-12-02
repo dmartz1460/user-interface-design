@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 540" width="840" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <filter id="sh-np-needs" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1B4332" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+  <rect width="840" height="540" fill="#FAF8F5"/>
+  <!-- Global Navigation Bar -->
+  <rect x="0" y="0" width="840" height="58" fill="#FFFFFF"/>
+  <line x1="0" y1="58" x2="840" y2="58" stroke="#E7E5E4" stroke-width="1"/>
+  <g transform="translate(28, 15)">
+    <circle cx="14" cy="14" r="14" fill="#1B4332"/>
+    <circle cx="14" cy="14" r="8.5" fill="none" stroke="#FAF8F5" stroke-width="1.6"/>
+    <path d="M10.5 15.5 Q14 8.5 19 12 Q15.5 18.5 10.5 15.5 Z" fill="#95D5B2"/>
+    <text x="36" y="19.5" font-size="15.5" font-weight="700" fill="#1B4332">PlatePledge</text>
+  </g>
+  <text x="188" y="34" font-size="12.5" font-weight="400" fill="#57534E">Matched Food</text>
+  <text x="308" y="34" font-size="12.5" font-weight="400" fill="#57534E">Pickups</text>
+  <text x="386" y="34" font-size="12.5" font-weight="700" fill="#B45309">Needs Profile</text>
+  <rect x="386" y="54" width="92" height="4" rx="2" fill="#D97706"/>
+  <rect x="536" y="15" width="192" height="28" rx="14" fill="#FEF3C7"/>
+  <text x="632" y="33" font-size="10.5" font-weight="700" fill="#92400E" text-anchor="middle">Chester Christian Pantry</text>
+  <rect x="740" y="15" width="76" height="28" rx="8" fill="#1B4332"/>
+  <text x="778" y="33" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Logout &#x21A9;</text>
+
+  <!-- Header -->
+  <text x="28" y="96" font-size="19.5" font-weight="700" fill="#1B4332">Produce &amp; Food Needs Profile</text>
+  <text x="28" y="116" font-size="12" fill="#57534E">Select the produce your pantry is looking for to automatically match with local business listings.</text>
+
+  <!-- Left Panel: Uniform Produce Selector -->
+  <g filter="url(#sh-np-needs)">
+    <rect x="28" y="136" width="474" height="378" rx="14" fill="#FFFFFF" stroke="#E7E5E4"/>
+  </g>
+  <text x="48" y="165" font-size="14" font-weight="700" fill="#1C1917">Produce We Are Looking For</text>
+  <text x="482" y="165" font-size="11" font-weight="700" fill="#2D6A4F" text-anchor="end">6 selected</text>
+
+  <!-- Row 1 Selected -->
+  <rect x="48" y="180" width="136" height="56" rx="10" fill="#D8F3DC" stroke="#2D6A4F" stroke-width="1.4"/>
+  <text x="58" y="203" font-size="11.5" font-weight="700" fill="#1B4332">&#x2713; Root Veggies</text>
+  <text x="58" y="221" font-size="9.5" fill="#2D6A4F">Carrots, potatoes</text>
+
+  <rect x="196" y="180" width="136" height="56" rx="10" fill="#D8F3DC" stroke="#2D6A4F" stroke-width="1.4"/>
+  <text x="206" y="203" font-size="11.5" font-weight="700" fill="#1B4332">&#x2713; Fresh Fruit</text>
+  <text x="206" y="221" font-size="9.5" fill="#2D6A4F">Apples, oranges, pears</text>
+
+  <rect x="344" y="180" width="138" height="56" rx="10" fill="#D8F3DC" stroke="#2D6A4F" stroke-width="1.4"/>
+  <text x="354" y="203" font-size="11.5" font-weight="700" fill="#1B4332">&#x2713; Mixed Produce</text>
+  <text x="354" y="221" font-size="9.5" fill="#2D6A4F">General assortments</text>
+
+  <!-- Row 2 Selected -->
+  <rect x="48" y="248" width="136" height="56" rx="10" fill="#D8F3DC" stroke="#2D6A4F" stroke-width="1.4"/>
+  <text x="58" y="271" font-size="11.5" font-weight="700" fill="#1B4332">&#x2713; Leafy Greens</text>
+  <text x="58" y="289" font-size="9.5" fill="#2D6A4F">Lettuce, spinach, kale</text>
+
+  <rect x="196" y="248" width="136" height="56" rx="10" fill="#D8F3DC" stroke="#2D6A4F" stroke-width="1.4"/>
+  <text x="206" y="271" font-size="11.5" font-weight="700" fill="#1B4332">&#x2713; Peppers &amp; Tom.</text>
+  <text x="206" y="289" font-size="9.5" fill="#2D6A4F">Bell peppers, tomatoes</text>
+
+  <rect x="344" y="248" width="138" height="56" rx="10" fill="#D8F3DC" stroke="#2D6A4F" stroke-width="1.4"/>
+  <text x="354" y="271" font-size="11.5" font-weight="700" fill="#1B4332">&#x2713; Squash &amp; Corn</text>
+  <text x="354" y="289" font-size="9.5" fill="#2D6A4F">Zucchini, sweet corn</text>
+
+  <!-- Row 3 Unselected -->
+  <rect x="48" y="316" width="136" height="40" rx="10" fill="#FAF8F5" stroke="#D6D3D1"/>
+  <text x="116" y="340" font-size="11" fill="#78716C" text-anchor="middle">+ Fresh Herbs</text>
+
+  <rect x="196" y="316" width="136" height="40" rx="10" fill="#FAF8F5" stroke="#D6D3D1"/>
+  <text x="264" y="340" font-size="11" fill="#78716C" text-anchor="middle">+ Soft Berries</text>
+
+  <rect x="344" y="316" width="138" height="40" rx="10" fill="#FAF8F5" stroke="#D6D3D1" stroke-dasharray="4 2"/>
+  <text x="413" y="340" font-size="11" font-weight="700" fill="#1B4332" text-anchor="middle">+ Custom Item</text>
+
+  <!-- Other Staples & Pantry Day -->
+  <line x1="48" y1="374" x2="482" y2="374" stroke="#E7E5E4"/>
+  <text x="48" y="396" font-size="10" font-weight="700" fill="#57534E">OTHER STAPLES &amp; DISTRIBUTION WINDOW</text>
+  <rect x="48" y="408" width="76" height="26" rx="13" fill="#D8F3DC"/>
+  <text x="86" y="424.5" font-size="10.5" font-weight="700" fill="#1B4332" text-anchor="middle">&#x2713; Bread</text>
+  <rect x="132" y="408" width="114" height="26" rx="13" fill="#D8F3DC"/>
+  <text x="189" y="424.5" font-size="10.5" font-weight="700" fill="#1B4332" text-anchor="middle">&#x2713; Canned Goods</text>
+  <rect x="254" y="408" width="228" height="26" rx="13" fill="#FAF8F5" stroke="#D6D3D1"/>
+  <text x="368" y="424.5" font-size="10" font-weight="700" fill="#44403C" text-anchor="middle">Pantry Day: Last Friday (10&#x2013;20 families)</text>
+
+  <!-- Save Button -->
+  <rect x="48" y="454" width="434" height="42" rx="10" fill="#D97706"/>
+  <text x="265" y="480" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Save Needs &amp; Refresh Matches</text>
+
+  <!-- Right Panel: Live Matching Business Posts -->
+  <g filter="url(#sh-np-needs)">
+    <rect x="520" y="136" width="292" height="378" rx="14" fill="#FFFFFF" stroke="#E7E5E4"/>
+  </g>
+  <rect x="520" y="136" width="292" height="48" rx="14" fill="#1B4332"/>
+  <rect x="520" y="168" width="292" height="16" fill="#1B4332"/>
+  <text x="538" y="165" font-size="13.5" font-weight="700" fill="#FFFFFF">Matching Business Posts</text>
+  <rect x="742" y="148" width="54" height="24" rx="12" fill="#2D6A4F"/>
+  <text x="769" y="163.5" font-size="10.5" font-weight="700" fill="#D8F3DC" text-anchor="middle">3 Live</text>
+
+  <!-- Match 1 -->
+  <rect x="536" y="200" width="260" height="90" rx="10" fill="#FAF8F5" stroke="#E7E5E4"/>
+  <rect x="548" y="210" width="144" height="18" rx="9" fill="#D8F3DC"/>
+  <text x="620" y="222.5" font-size="9" font-weight="700" fill="#1B4332" text-anchor="middle">&#x2713; Matches: Mixed Produce</text>
+  <text x="548" y="246" font-size="12" font-weight="700" fill="#1C1917">5 lbs. Mixed Seasonal Produce</text>
+  <text x="548" y="264" font-size="10.5" fill="#57534E">Green Valley Grocer &#x2022; Today 4&#x2013;6 PM</text>
+  <text x="548" y="280" font-size="10" font-weight="700" fill="#D97706">View on Matched Food &#x2192;</text>
+
+  <!-- Match 2 -->
+  <rect x="536" y="302" width="260" height="90" rx="10" fill="#FAF8F5" stroke="#E7E5E4"/>
+  <rect x="548" y="312" width="130" height="18" rx="9" fill="#D8F3DC"/>
+  <text x="613" y="324.5" font-size="9" font-weight="700" fill="#1B4332" text-anchor="middle">&#x2713; Matches: Fresh Fruit</text>
+  <text x="548" y="348" font-size="12" font-weight="700" fill="#1C1917">10 lbs. Honeycrisp Apples &amp; Pears</text>
+  <text x="548" y="366" font-size="10.5" fill="#57534E">Hillside Farm Market &#x2022; Thu 10 AM</text>
+  <text x="548" y="382" font-size="10" font-weight="700" fill="#D97706">View on Matched Food &#x2192;</text>
+
+  <!-- Match 3 -->
+  <rect x="536" y="404" width="260" height="90" rx="10" fill="#FAF8F5" stroke="#E7E5E4"/>
+  <rect x="548" y="414" width="138" height="18" rx="9" fill="#D8F3DC"/>
+  <text x="617" y="426.5" font-size="9" font-weight="700" fill="#1B4332" text-anchor="middle">&#x2713; Matches: Root Veggies</text>
+  <text x="548" y="450" font-size="12" font-weight="700" fill="#1C1917">8 lbs. Carrots &amp; Potatoes</text>
+  <text x="548" y="468" font-size="10.5" fill="#57534E">Corner Market &#x2022; Fri 9 AM&#x2013;1 PM</text>
+  <text x="548" y="484" font-size="10" font-weight="700" fill="#D97706">View on Matched Food &#x2192;</text>
+</svg>

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 540" width="840" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <filter id="sh-np-dash" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1B4332" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+  <rect width="840" height="540" fill="#FAF8F5"/>
+  <!-- Global Navigation Bar -->
+  <rect x="0" y="0" width="840" height="58" fill="#FFFFFF"/>
+  <line x1="0" y1="58" x2="840" y2="58" stroke="#E7E5E4" stroke-width="1"/>
+  <g transform="translate(28, 15)">
+    <circle cx="14" cy="14" r="14" fill="#1B4332"/>
+    <circle cx="14" cy="14" r="8.5" fill="none" stroke="#FAF8F5" stroke-width="1.6"/>
+    <path d="M10.5 15.5 Q14 8.5 19 12 Q15.5 18.5 10.5 15.5 Z" fill="#95D5B2"/>
+    <text x="36" y="19.5" font-size="15.5" font-weight="700" fill="#1B4332">PlatePledge</text>
+  </g>
+  <text x="188" y="34" font-size="12.5" font-weight="700" fill="#B45309">Matched Food</text>
+  <rect x="188" y="54" width="96" height="4" rx="2" fill="#D97706"/>
+  <text x="308" y="34" font-size="12.5" font-weight="400" fill="#57534E">Pickups</text>
+  <text x="386" y="34" font-size="12.5" font-weight="400" fill="#57534E">Needs Profile</text>
+  <rect x="536" y="15" width="192" height="28" rx="14" fill="#FEF3C7"/>
+  <text x="632" y="33" font-size="10.5" font-weight="700" fill="#92400E" text-anchor="middle">Chester Christian Pantry</text>
+  <rect x="740" y="15" width="76" height="28" rx="8" fill="#1B4332"/>
+  <text x="778" y="33" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Logout &#x21A9;</text>
+
+  <!-- Header -->
+  <text x="28" y="96" font-size="19.5" font-weight="700" fill="#1C1917">Matched Donations Near You</text>
+  <text x="28" y="116" font-size="12" fill="#57534E">Matched to your selected produce needs &#x2022; Next Pantry Day: Last Friday (10&#x2013;20 families)</text>
+
+  <!-- Left Column: Matched Cards -->
+  <!-- Card 1 -->
+  <g filter="url(#sh-np-dash)">
+    <rect x="28" y="136" width="496" height="114" rx="12" fill="#FFFFFF" stroke="#E7E5E4"/>
+  </g>
+  <rect x="46" y="150" width="160" height="22" rx="11" fill="#D8F3DC"/>
+  <text x="126" y="164.5" font-size="10" font-weight="700" fill="#1B4332" text-anchor="middle">&#x2713; Matches: Mixed Produce</text>
+  <rect x="214" y="150" width="84" height="22" rx="11" fill="#F5F5F4"/>
+  <text x="256" y="164.5" font-size="10" font-weight="700" fill="#57534E" text-anchor="middle">Refrigerated</text>
+  <text x="46" y="195" font-size="14.5" font-weight="700" fill="#1C1917">5 lbs. Mixed Seasonal Produce</text>
+  <text x="46" y="215" font-size="11.5" fill="#57534E">Green Valley Grocer &#x2022; 3.2 mi &#x2022; Today, 4:00&#x2013;6:00 PM</text>
+  <text x="46" y="234" font-size="10.5" fill="#78716C">2 stackable crates &#x2022; Side loading door</text>
+  <rect x="390" y="178" width="116" height="38" rx="8" fill="#D97706"/>
+  <text x="448" y="201.5" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Review &amp; Claim</text>
+
+  <!-- Card 2 -->
+  <g filter="url(#sh-np-dash)">
+    <rect x="28" y="264" width="496" height="114" rx="12" fill="#FFFFFF" stroke="#E7E5E4"/>
+  </g>
+  <rect x="46" y="278" width="144" height="22" rx="11" fill="#D8F3DC"/>
+  <text x="118" y="292.5" font-size="10" font-weight="700" fill="#1B4332" text-anchor="middle">&#x2713; Matches: Fresh Fruit</text>
+  <rect x="198" y="278" width="76" height="22" rx="11" fill="#F5F5F4"/>
+  <text x="236" y="292.5" font-size="10" font-weight="700" fill="#57534E" text-anchor="middle">Dry / Cool</text>
+  <text x="46" y="323" font-size="14.5" font-weight="700" fill="#1C1917">10 lbs. Honeycrisp Apples &amp; Pears</text>
+  <text x="46" y="343" font-size="11.5" fill="#57534E">Hillside Farm Market &#x2022; 4.1 mi &#x2022; Thu, 10 AM&#x2013;1 PM</text>
+  <text x="46" y="362" font-size="10.5" fill="#78716C">3 boxed flats &#x2022; Freshly harvested this week</text>
+  <rect x="390" y="306" width="116" height="38" rx="8" fill="#D97706"/>
+  <text x="448" y="329.5" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Review &amp; Claim</text>
+
+  <!-- Card 3 -->
+  <g filter="url(#sh-np-dash)">
+    <rect x="28" y="392" width="496" height="114" rx="12" fill="#FFFFFF" stroke="#E7E5E4"/>
+  </g>
+  <rect x="46" y="406" width="152" height="22" rx="11" fill="#D8F3DC"/>
+  <text x="122" y="420.5" font-size="10" font-weight="700" fill="#1B4332" text-anchor="middle">&#x2713; Matches: Root Veggies</text>
+  <rect x="206" y="406" width="76" height="22" rx="11" fill="#F5F5F4"/>
+  <text x="244" y="420.5" font-size="10" font-weight="700" fill="#57534E" text-anchor="middle">Dry / Cool</text>
+  <text x="46" y="451" font-size="14.5" font-weight="700" fill="#1C1917">8 lbs. Carrots &amp; Potatoes</text>
+  <text x="46" y="471" font-size="11.5" fill="#57534E">Corner Market &#x2022; 2.4 mi &#x2022; Fri, 9:00 AM&#x2013;1:00 PM</text>
+  <text x="46" y="490" font-size="10.5" fill="#78716C">Mesh produce bags &#x2022; Easy front pickup</text>
+  <rect x="390" y="434" width="116" height="38" rx="8" fill="#D97706"/>
+  <text x="448" y="457.5" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Review &amp; Claim</text>
+
+  <!-- Right Column: Upcoming Pickups -->
+  <g filter="url(#sh-np-dash)">
+    <rect x="542" y="136" width="270" height="186" rx="14" fill="#FFFFFF" stroke="#E7E5E4"/>
+  </g>
+  <text x="560" y="164" font-size="14" font-weight="700" fill="#1C1917">Upcoming Pickups</text>
+  <rect x="560" y="178" width="234" height="58" rx="8" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="572" y="199" font-size="11" font-weight="700" fill="#92400E">Today, 4:30 PM &#x2022; Scheduled</text>
+  <text x="572" y="219" font-size="11" fill="#78350F">Maple Street Bakery &#x2014; 12 lb Bread</text>
+  <rect x="560" y="246" width="234" height="58" rx="8" fill="#F5F5F4"/>
+  <text x="572" y="267" font-size="11" font-weight="700" fill="#1C1917">Fri, 10:00 AM &#x2022; Claimed</text>
+  <text x="572" y="287" font-size="11" fill="#57534E">Hillside Farm &#x2014; 10 lb Apples</text>
+
+  <!-- Right Column: Active Produce Needs -->
+  <g filter="url(#sh-np-dash)">
+    <rect x="542" y="338" width="270" height="168" rx="14" fill="#FFFFFF" stroke="#E7E5E4"/>
+  </g>
+  <text x="560" y="366" font-size="14" font-weight="700" fill="#1C1917">Active Produce Needs</text>
+
+  <rect x="560" y="380" width="112" height="24" rx="12" fill="#D8F3DC"/>
+  <text x="616" y="395.5" font-size="10" font-weight="700" fill="#1B4332" text-anchor="middle">&#x2713; Root Veggies</text>
+  <rect x="682" y="380" width="112" height="24" rx="12" fill="#D8F3DC"/>
+  <text x="738" y="395.5" font-size="10" font-weight="700" fill="#1B4332" text-anchor="middle">&#x2713; Fresh Fruit</text>
+
+  <rect x="560" y="412" width="112" height="24" rx="12" fill="#D8F3DC"/>
+  <text x="616" y="427.5" font-size="10" font-weight="700" fill="#1B4332" text-anchor="middle">&#x2713; Mixed Produce</text>
+  <rect x="682" y="412" width="112" height="24" rx="12" fill="#D8F3DC"/>
+  <text x="738" y="427.5" font-size="10" font-weight="700" fill="#1B4332" text-anchor="middle">&#x2713; Leafy Greens</text>
+
+  <rect x="560" y="444" width="112" height="24" rx="12" fill="#D8F3DC"/>
+  <text x="616" y="459.5" font-size="10" font-weight="700" fill="#1B4332" text-anchor="middle">&#x2713; Peppers/Tom.</text>
+  <rect x="682" y="444" width="112" height="24" rx="12" fill="#D8F3DC"/>
+  <text x="738" y="459.5" font-size="10" font-weight="700" fill="#1B4332" text-anchor="middle">&#x2713; Squash &amp; Corn</text>
+
+  <text x="560" y="492" font-size="11.5" font-weight="700" fill="#B45309">Edit produce needs &#x2192;</text>
+</svg>

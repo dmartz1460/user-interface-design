@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 540" width="840" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <filter id="sh-b-tpl" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1B4332" flood-opacity="0.07"/>
+    </filter>
+    <clipPath id="clip-t1"><rect x="28" y="140" width="248" height="252" rx="14"/></clipPath>
+    <clipPath id="clip-t2"><rect x="296" y="140" width="248" height="252" rx="14"/></clipPath>
+    <clipPath id="clip-t3"><rect x="564" y="140" width="248" height="252" rx="14"/></clipPath>
+  </defs>
+  <rect width="840" height="540" fill="#FAF8F5"/>
+  <!-- Global Navigation Bar -->
+  <rect x="0" y="0" width="840" height="58" fill="#FFFFFF"/>
+  <line x1="0" y1="58" x2="840" y2="58" stroke="#E7E5E4" stroke-width="1"/>
+  <g transform="translate(28, 15)">
+    <circle cx="14" cy="14" r="14" fill="#1B4332"/>
+    <circle cx="14" cy="14" r="8.5" fill="none" stroke="#FAF8F5" stroke-width="1.6"/>
+    <path d="M10.5 15.5 Q14 8.5 19 12 Q15.5 18.5 10.5 15.5 Z" fill="#95D5B2"/>
+    <text x="36" y="19.5" font-size="15.5" font-weight="700" fill="#1B4332">PlatePledge</text>
+  </g>
+  <text x="188" y="34" font-size="12.5" font-weight="400" fill="#57534E">Dashboard</text>
+  <text x="286" y="34" font-size="12.5" font-weight="700" fill="#1B4332">Templates</text>
+  <rect x="286" y="54" width="70" height="4" rx="2" fill="#1B4332"/>
+  <text x="382" y="34" font-size="12.5" font-weight="400" fill="#57534E">Impact &amp; Badge</text>
+  <rect x="536" y="15" width="192" height="28" rx="14" fill="#D8F3DC"/>
+  <text x="632" y="33" font-size="10.5" font-weight="700" fill="#1B4332" text-anchor="middle">Maple Street Bakery</text>
+  <rect x="740" y="15" width="76" height="28" rx="8" fill="#1B4332"/>
+  <text x="778" y="33" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Logout &#x21A9;</text>
+
+  <!-- Page Header -->
+  <text x="28" y="96" font-size="19.5" font-weight="700" fill="#1B4332">Reusable Listing Templates</text>
+  <text x="28" y="116" font-size="12" fill="#57534E">Save recurring surplus items so staff can publish a donation in a single click.</text>
+  <rect x="646" y="78" width="166" height="38" rx="10" fill="#1B4332"/>
+  <text x="729" y="102" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">+ New Template</text>
+
+  <!-- Template 1 -->
+  <g filter="url(#sh-b-tpl)">
+    <rect x="28" y="140" width="248" height="252" rx="14" fill="#FFFFFF" stroke="#E7E5E4"/>
+  </g>
+  <rect x="28" y="140" width="248" height="7" fill="#1B4332" clip-path="url(#clip-t1)"/>
+  <rect x="46" y="162" width="94" height="22" rx="11" fill="#D8F3DC"/>
+  <text x="93" y="177" font-size="10" font-weight="700" fill="#1B4332" text-anchor="middle">Bakery / Bread</text>
+  <text x="258" y="177" font-size="10" fill="#78716C" text-anchor="end">Used 8x</text>
+  <text x="46" y="210" font-size="14.5" font-weight="700" fill="#1C1917">End-of-Day Bread</text>
+  <text x="46" y="230" font-size="11.5" fill="#57534E">Assorted loaves &amp; dinner rolls</text>
+  <line x1="46" y1="246" x2="258" y2="246" stroke="#E7E5E4"/>
+  <text x="46" y="268" font-size="11" fill="#44403C"><tspan font-weight="700">Qty:</tspan> 15 lbs (default)</text>
+  <text x="46" y="288" font-size="11" fill="#44403C"><tspan font-weight="700">Handling:</tspan> Dry / Room Temp</text>
+  <text x="46" y="308" font-size="11" fill="#44403C"><tspan font-weight="700">Pickup:</tspan> 4&#x2013;6 PM &#x2022; Back Counter</text>
+  <rect x="46" y="334" width="144" height="38" rx="8" fill="#1B4332"/>
+  <text x="118" y="357.5" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Post Now &#x2192;</text>
+  <rect x="198" y="334" width="60" height="38" rx="8" fill="#FAF8F5" stroke="#D6D3D1"/>
+  <text x="228" y="357.5" font-size="11.5" font-weight="700" fill="#44403C" text-anchor="middle">Edit</text>
+
+  <!-- Template 2 -->
+  <g filter="url(#sh-b-tpl)">
+    <rect x="296" y="140" width="248" height="252" rx="14" fill="#FFFFFF" stroke="#E7E5E4"/>
+  </g>
+  <rect x="296" y="140" width="248" height="7" fill="#2D6A4F" clip-path="url(#clip-t2)"/>
+  <rect x="314" y="162" width="102" height="22" rx="11" fill="#D8F3DC"/>
+  <text x="365" y="177" font-size="10" font-weight="700" fill="#1B4332" text-anchor="middle">Mixed Produce</text>
+  <text x="526" y="177" font-size="10" fill="#78716C" text-anchor="end">Used 5x</text>
+  <text x="314" y="210" font-size="14.5" font-weight="700" fill="#1C1917">5 lb Produce Box</text>
+  <text x="314" y="230" font-size="11.5" fill="#57534E">Fresh surplus greens &amp; veggies</text>
+  <line x1="314" y1="246" x2="526" y2="246" stroke="#E7E5E4"/>
+  <text x="314" y="268" font-size="11" fill="#44403C"><tspan font-weight="700">Qty:</tspan> 5 lbs (default)</text>
+  <text x="314" y="288" font-size="11" fill="#44403C"><tspan font-weight="700">Handling:</tspan> Refrigerated</text>
+  <text x="314" y="308" font-size="11" fill="#44403C"><tspan font-weight="700">Pickup:</tspan> 9&#x2013;11 AM &#x2022; Back Door</text>
+  <rect x="314" y="334" width="144" height="38" rx="8" fill="#1B4332"/>
+  <text x="386" y="357.5" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Post Now &#x2192;</text>
+  <rect x="466" y="334" width="60" height="38" rx="8" fill="#FAF8F5" stroke="#D6D3D1"/>
+  <text x="496" y="357.5" font-size="11.5" font-weight="700" fill="#44403C" text-anchor="middle">Edit</text>
+
+  <!-- Template 3 -->
+  <g filter="url(#sh-b-tpl)">
+    <rect x="564" y="140" width="248" height="252" rx="14" fill="#FFFFFF" stroke="#E7E5E4"/>
+  </g>
+  <rect x="564" y="140" width="248" height="7" fill="#D97706" clip-path="url(#clip-t3)"/>
+  <rect x="582" y="162" width="100" height="22" rx="11" fill="#FEF3C7"/>
+  <text x="632" y="177" font-size="10" font-weight="700" fill="#92400E" text-anchor="middle">Prepared Food</text>
+  <text x="794" y="177" font-size="10" fill="#78716C" text-anchor="end">Used 3x</text>
+  <text x="582" y="210" font-size="14.5" font-weight="700" fill="#1C1917">Caf&#xE9; Sandwiches</text>
+  <text x="582" y="230" font-size="11.5" fill="#57534E">Wrapped grab-and-go boxes</text>
+  <line x1="582" y1="246" x2="794" y2="246" stroke="#E7E5E4"/>
+  <text x="582" y="268" font-size="11" fill="#44403C"><tspan font-weight="700">Qty:</tspan> 8 lbs (default)</text>
+  <text x="582" y="288" font-size="11" fill="#44403C"><tspan font-weight="700">Handling:</tspan> Refrigerated</text>
+  <text x="582" y="308" font-size="11" fill="#44403C"><tspan font-weight="700">Pickup:</tspan> 5&#x2013;6 PM &#x2022; Side Door</text>
+  <rect x="582" y="334" width="144" height="38" rx="8" fill="#1B4332"/>
+  <text x="654" y="357.5" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Post Now &#x2192;</text>
+  <rect x="734" y="334" width="60" height="38" rx="8" fill="#FAF8F5" stroke="#D6D3D1"/>
+  <text x="764" y="357.5" font-size="11.5" font-weight="700" fill="#44403C" text-anchor="middle">Edit</text>
+
+  <!-- Bottom Tip Card -->
+  <g filter="url(#sh-b-tpl)">
+    <rect x="28" y="414" width="784" height="96" rx="14" fill="#FFFFFF" stroke="#E7E5E4"/>
+  </g>
+  <rect x="46" y="438" width="42" height="42" rx="10" fill="#D8F3DC"/>
+  <text x="67" y="466" font-size="20" font-weight="700" fill="#1B4332" text-anchor="middle">&#x2713;</text>
+  <text x="104" y="452" font-size="13.5" font-weight="700" fill="#1C1917">Keep listings broad &#x2014; skip item-by-item counting</text>
+  <text x="104" y="473" font-size="11.5" fill="#57534E">Posting general categories like &#x201C;5 lbs. Mixed Produce&#x201D; takes seconds and automatically matches</text>
+  <text x="104" y="491" font-size="11.5" fill="#57534E">with nearby nonprofits whose Needs Profiles include those produce categories.</text>
+</svg>

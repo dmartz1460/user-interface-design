@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 540" width="840" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <filter id="sh-home" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1B4332" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="bg-home" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF8F5"/>
+      <stop offset="100%" stop-color="#F2EFE9"/>
+    </linearGradient>
+    <clipPath id="clip-home-biz"><rect x="56" y="170" width="348" height="282" rx="16"/></clipPath>
+    <clipPath id="clip-home-np"><rect x="436" y="170" width="348" height="282" rx="16"/></clipPath>
+  </defs>
+
+  <rect width="840" height="540" fill="url(#bg-home)"/>
+  <circle cx="800" cy="40" r="120" fill="#D8F3DC" opacity="0.45"/>
+  <circle cx="40" cy="500" r="130" fill="#FDE68A" opacity="0.35"/>
+
+  <!-- Top Brand Header -->
+  <g transform="translate(44, 24)">
+    <circle cx="18" cy="18" r="18" fill="#1B4332"/>
+    <circle cx="18" cy="18" r="11" fill="none" stroke="#FAF8F5" stroke-width="2"/>
+    <path d="M13.5 20 Q18 11 24.5 15.5 Q20 24 13.5 20 Z" fill="#95D5B2"/>
+    <text x="46" y="24" font-size="19" font-weight="700" fill="#1B4332">PlatePledge</text>
+  </g>
+  <rect x="580" y="28" width="216" height="28" rx="14" fill="#FFFFFF" stroke="#E5E0D8"/>
+  <circle cx="596" cy="42" r="4" fill="#059669"/>
+  <text x="608" y="46" font-size="10.5" font-weight="700" fill="#44403C">Prototype &#x2022; No Login Required</text>
+
+  <!-- Hero -->
+  <text x="420" y="110" font-size="28" font-weight="700" fill="#1B4332" text-anchor="middle">Good food deserves a destination.</text>
+  <text x="420" y="138" font-size="13" fill="#57534E" text-anchor="middle">Choose a workspace to donate local surplus or claim produce matched to your pantry&#x2019;s needs.</text>
+
+  <!-- Business Role Card -->
+  <g filter="url(#sh-home)">
+    <rect x="56" y="170" width="348" height="282" rx="16" fill="#FFFFFF" stroke="#E7E5E4"/>
+  </g>
+  <rect x="56" y="170" width="348" height="8" fill="#1B4332" clip-path="url(#clip-home-biz)"/>
+  <rect x="82" y="198" width="46" height="46" rx="12" fill="#D8F3DC"/>
+  <path d="M95 219 L105 209 L115 219 V231 H95 Z" fill="none" stroke="#1B4332" stroke-width="2.2" stroke-linejoin="round"/>
+  <line x1="102" y1="231" x2="102" y2="224" stroke="#1B4332" stroke-width="2.2"/>
+  <text x="140" y="216" font-size="10.5" font-weight="700" fill="#2D6A4F" letter-spacing="0.6">FOOD BUSINESS</text>
+  <text x="140" y="237" font-size="17.5" font-weight="700" fill="#1C1917">Share Surplus Food</text>
+  <text x="82" y="270" font-size="11.5" fill="#57534E">Built for independent bakeries, caf&#xE9;s, &amp; grocers.</text>
+  <text x="82" y="298" font-size="11" fill="#44403C">&#x2022; Post broad food categories or reuse templates</text>
+  <text x="82" y="320" font-size="11" fill="#44403C">&#x2022; Track donations from Available to Completed</text>
+  <text x="82" y="342" font-size="11" fill="#44403C">&#x2022; View impact totals &amp; earn community badges</text>
+  <rect x="82" y="370" width="296" height="44" rx="10" fill="#1B4332"/>
+  <text x="230" y="397" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Enter Business Dashboard &#x2192;</text>
+  <text x="230" y="434" font-size="10.5" fill="#78716C" text-anchor="middle">Demo account: Maple Street Bakery</text>
+
+  <!-- Nonprofit Role Card -->
+  <g filter="url(#sh-home)">
+    <rect x="436" y="170" width="348" height="282" rx="16" fill="#FFFFFF" stroke="#E7E5E4"/>
+  </g>
+  <rect x="436" y="170" width="348" height="8" fill="#D97706" clip-path="url(#clip-home-np)"/>
+  <rect x="462" y="198" width="46" height="46" rx="12" fill="#FEF3C7"/>
+  <path d="M473 220 H497 L494 232 H476 Z" fill="none" stroke="#B45309" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M479 220 C479 211 491 211 491 220" fill="none" stroke="#B45309" stroke-width="2.2"/>
+  <text x="520" y="216" font-size="10.5" font-weight="700" fill="#B45309" letter-spacing="0.6">COMMUNITY NONPROFIT</text>
+  <text x="520" y="237" font-size="17.5" font-weight="700" fill="#1C1917">Find Matched Produce</text>
+  <text x="462" y="270" font-size="11.5" fill="#57534E">Built for volunteer pantries &amp; local programs.</text>
+  <text x="462" y="298" font-size="11" fill="#44403C">&#x2022; Set the produce types your pantry needs</text>
+  <text x="462" y="320" font-size="11" fill="#44403C">&#x2022; Auto-match with fresh local business posts</text>
+  <text x="462" y="342" font-size="11" fill="#44403C">&#x2022; Claim items &amp; schedule pickups in one step</text>
+  <rect x="462" y="370" width="296" height="44" rx="10" fill="#D97706"/>
+  <text x="610" y="397" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Enter Nonprofit Dashboard &#x2192;</text>
+  <text x="610" y="434" font-size="10.5" fill="#78716C" text-anchor="middle">Demo account: Chester Christian Pantry</text>
+
+  <!-- Footer Note -->
+  <text x="420" y="494" font-size="11.5" fill="#78716C" text-anchor="middle">Both roles share the same live prototype dataset &#x2014; clicking <tspan font-weight="700" fill="#1B4332">Logout &#x21A9;</tspan> returns you to this screen.</text>
+</svg>

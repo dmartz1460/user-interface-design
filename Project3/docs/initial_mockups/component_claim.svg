@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 500" width="460" height="500" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <filter id="sh-mod-claim" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1B4332" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+  <rect width="460" height="500" fill="#FAF8F5"/>
+
+  <g filter="url(#sh-mod-claim)">
+    <rect x="20" y="20" width="420" height="460" rx="16" fill="#FFFFFF" stroke="#E7E5E4"/>
+  </g>
+  <rect x="20" y="20" width="420" height="54" rx="16" fill="#D97706"/>
+  <rect x="20" y="54" width="420" height="20" fill="#D97706"/>
+  <text x="42" y="52" font-size="15.5" font-weight="700" fill="#FFFFFF">Review &amp; Claim Pickup</text>
+  <text x="418" y="52" font-size="11" font-weight="700" fill="#FEF3C7" text-anchor="end">Needs Match &#x2022; &#x2715;</text>
+
+  <!-- Donation Title -->
+  <text x="42" y="102" font-size="16" font-weight="700" fill="#1C1917">5 lbs. Mixed Seasonal Produce</text>
+  <text x="42" y="122" font-size="11.5" fill="#57534E">Green Valley Grocer &#x2022; 204 Main St (3.2 mi away)</text>
+
+  <!-- Produce Needs Match Verification Box -->
+  <rect x="42" y="138" width="376" height="62" rx="10" fill="#D8F3DC" stroke="#95D5B2"/>
+  <text x="56" y="161" font-size="12" font-weight="700" fill="#1B4332">&#x2713; Matches Your Produce Needs Profile</text>
+  <text x="56" y="183" font-size="11" fill="#2D6A4F">Matched tag: Mixed Produce &#x2022; Fresh for pantry day</text>
+
+  <!-- Handling & Pickup Details -->
+  <rect x="42" y="214" width="376" height="84" rx="10" fill="#FAF8F5" stroke="#E7E5E4"/>
+  <text x="56" y="236" font-size="10.5" font-weight="700" fill="#57534E">DONATION DETAILS</text>
+  <text x="56" y="258" font-size="11.5" fill="#1C1917"><tspan font-weight="700">Handling:</tspan> Refrigerated &#x2022; 2 stackable crates</text>
+  <text x="56" y="280" font-size="11.5" fill="#1C1917"><tspan font-weight="700">Instructions:</tspan> Pull up to side door; ask for Sam</text>
+
+  <!-- Pickup Time Slot -->
+  <text x="42" y="324" font-size="10" font-weight="700" fill="#44403C">SELECT PICKUP SLOT (TODAY) *</text>
+  <rect x="42" y="334" width="118" height="34" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <text x="101" y="355" font-size="11.5" font-weight="700" fill="#92400E" text-anchor="middle">4:00&#x2013;4:30 PM</text>
+  <rect x="171" y="334" width="118" height="34" rx="8" fill="#FAF8F5" stroke="#D6D3D1"/>
+  <text x="230" y="355" font-size="11.5" fill="#57534E" text-anchor="middle">4:30&#x2013;5:00 PM</text>
+  <rect x="300" y="334" width="118" height="34" rx="8" fill="#FAF8F5" stroke="#D6D3D1"/>
+  <text x="359" y="355" font-size="11.5" fill="#57534E" text-anchor="middle">5:00&#x2013;5:30 PM</text>
+
+  <!-- Volunteer Note -->
+  <text x="42" y="394" font-size="10" font-weight="700" fill="#44403C">VOLUNTEER NOTE (OPTIONAL)</text>
+  <rect x="42" y="402" width="376" height="30" rx="8" fill="#FAF8F5" stroke="#D6D3D1"/>
+  <text x="54" y="421" font-size="11" fill="#78716C">Shannon arriving in blue SUV at 4:15 PM</text>
+
+  <!-- Actions -->
+  <rect x="42" y="442" width="108" height="32" rx="8" fill="#F5F5F4"/>
+  <text x="96" y="462" font-size="11.5" font-weight="700" fill="#57534E" text-anchor="middle">Not Now</text>
+  <rect x="162" y="442" width="256" height="32" rx="8" fill="#D97706"/>
+  <text x="290" y="462" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Confirm Claim &amp; Schedule Pickup</text>
+</svg>

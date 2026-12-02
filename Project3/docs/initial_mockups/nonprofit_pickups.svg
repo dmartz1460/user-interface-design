@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 540" width="840" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <filter id="sh-np-pk" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1B4332" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+  <rect width="840" height="540" fill="#FAF8F5"/>
+  <!-- Global Navigation Bar -->
+  <rect x="0" y="0" width="840" height="58" fill="#FFFFFF"/>
+  <line x1="0" y1="58" x2="840" y2="58" stroke="#E7E5E4" stroke-width="1"/>
+  <g transform="translate(28, 15)">
+    <circle cx="14" cy="14" r="14" fill="#1B4332"/>
+    <circle cx="14" cy="14" r="8.5" fill="none" stroke="#FAF8F5" stroke-width="1.6"/>
+    <path d="M10.5 15.5 Q14 8.5 19 12 Q15.5 18.5 10.5 15.5 Z" fill="#95D5B2"/>
+    <text x="36" y="19.5" font-size="15.5" font-weight="700" fill="#1B4332">PlatePledge</text>
+  </g>
+  <text x="188" y="34" font-size="12.5" font-weight="400" fill="#57534E">Matched Food</text>
+  <text x="308" y="34" font-size="12.5" font-weight="700" fill="#B45309">Pickups</text>
+  <rect x="308" y="54" width="54" height="4" rx="2" fill="#D97706"/>
+  <text x="386" y="34" font-size="12.5" font-weight="400" fill="#57534E">Needs Profile</text>
+  <rect x="536" y="15" width="192" height="28" rx="14" fill="#FEF3C7"/>
+  <text x="632" y="33" font-size="10.5" font-weight="700" fill="#92400E" text-anchor="middle">Chester Christian Pantry</text>
+  <rect x="740" y="15" width="76" height="28" rx="8" fill="#1B4332"/>
+  <text x="778" y="33" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Logout &#x21A9;</text>
+
+  <!-- Header -->
+  <text x="28" y="96" font-size="19.5" font-weight="700" fill="#1C1917">My Pickups &amp; History</text>
+  <text x="28" y="116" font-size="12" fill="#57534E">Track claimed donations, confirm collection, and review past pantry pickups.</text>
+
+  <!-- Upcoming Section -->
+  <text x="28" y="150" font-size="14.5" font-weight="700" fill="#1B4332">Upcoming Pickups (2)</text>
+
+  <!-- Upcoming Card 1 -->
+  <g filter="url(#sh-np-pk)">
+    <rect x="28" y="164" width="784" height="106" rx="14" fill="#FFFFFF" stroke="#E7E5E4"/>
+  </g>
+  <text x="48" y="191" font-size="14.5" font-weight="700" fill="#1C1917">12 lbs. Assorted Sourdough &amp; Rolls</text>
+  <rect x="346" y="174" width="118" height="22" rx="11" fill="#FEF3C7"/>
+  <text x="405.0" y="188.5" font-size="10" font-weight="700" fill="#92400E" text-anchor="middle">Pickup Scheduled</text>
+  <text x="48" y="213" font-size="11.5" fill="#57534E">Maple Street Bakery (1.8 mi) &#x2022; Scheduled Today, 4:30 PM &#x2022; Back Counter</text>
+  <rect x="48" y="232" width="102" height="6" rx="3" fill="#1B4332"/>
+  <rect x="154" y="232" width="102" height="6" rx="3" fill="#1B4332"/>
+  <rect x="260" y="232" width="102" height="6" rx="3" fill="#D97706"/>
+  <rect x="366" y="232" width="102" height="6" rx="3" fill="#E7E5E4"/>
+  <rect x="472" y="232" width="102" height="6" rx="3" fill="#E7E5E4"/>
+  <text x="48" y="254" font-size="10" fill="#78716C">Step 3 of 5 &#x2022; Next step: Confirm once volunteer picks up food</text>
+  <rect x="624" y="198" width="168" height="38" rx="8" fill="#1B4332"/>
+  <text x="708" y="221.5" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Confirm Collection &#x2713;</text>
+
+  <!-- Upcoming Card 2 -->
+  <g filter="url(#sh-np-pk)">
+    <rect x="28" y="282" width="784" height="106" rx="14" fill="#FFFFFF" stroke="#E7E5E4"/>
+  </g>
+  <text x="48" y="309" font-size="14.5" font-weight="700" fill="#1C1917">10 lbs. Honeycrisp Apples</text>
+  <rect x="270" y="292" width="76" height="22" rx="11" fill="#DBEAFE"/>
+  <text x="308.0" y="306.5" font-size="10" font-weight="700" fill="#1D4ED8" text-anchor="middle">Claimed</text>
+  <text x="48" y="331" font-size="11.5" fill="#57534E">Hillside Farm Market (4.1 mi) &#x2022; Fri, 9 AM&#x2013;12 PM &#x2022; Matches: Fresh Fruit</text>
+  <rect x="48" y="350" width="102" height="6" rx="3" fill="#1B4332"/>
+  <rect x="154" y="350" width="102" height="6" rx="3" fill="#1D4ED8"/>
+  <rect x="260" y="350" width="102" height="6" rx="3" fill="#E7E5E4"/>
+  <rect x="366" y="350" width="102" height="6" rx="3" fill="#E7E5E4"/>
+  <rect x="472" y="350" width="102" height="6" rx="3" fill="#E7E5E4"/>
+  <text x="48" y="372" font-size="10" fill="#78716C">Step 2 of 5 &#x2022; Next step: Select an exact arrival window with the donor</text>
+  <rect x="624" y="316" width="168" height="38" rx="8" fill="#D97706"/>
+  <text x="708" y="339.5" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Schedule Pickup Time</text>
+
+  <!-- Completed History Table -->
+  <text x="28" y="418" font-size="14.5" font-weight="700" fill="#1C1917">Completed Pickups (2)</text>
+  <g filter="url(#sh-np-pk)">
+    <rect x="28" y="430" width="784" height="92" rx="14" fill="#FFFFFF" stroke="#E7E5E4"/>
+  </g>
+  <text x="48" y="458" font-size="12" font-weight="700" fill="#1C1917">15 lbs. Fresh Bakery Bread</text>
+  <text x="346" y="458" font-size="11.5" fill="#57534E">Maple Street Bakery</text>
+  <text x="530" y="458" font-size="11.5" fill="#78716C">Last Friday</text>
+  <rect x="704" y="442" width="88" height="22" rx="11" fill="#D1FAE5"/>
+  <text x="748.0" y="456.5" font-size="10" font-weight="700" fill="#065F46" text-anchor="middle">Completed</text>
+  <line x1="48" y1="475" x2="792" y2="475" stroke="#E7E5E4"/>
+  <text x="48" y="502" font-size="12" font-weight="700" fill="#1C1917">12 lbs. Root Vegetables (Carrots &amp; Potatoes)</text>
+  <text x="346" y="502" font-size="11.5" fill="#57534E">Green Valley Grocer</text>
+  <text x="530" y="502" font-size="11.5" fill="#78716C">Oct 30</text>
+  <rect x="704" y="486" width="88" height="22" rx="11" fill="#D1FAE5"/>
+  <text x="748.0" y="500.5" font-size="10" font-weight="700" fill="#065F46" text-anchor="middle">Completed</text>
+</svg>
