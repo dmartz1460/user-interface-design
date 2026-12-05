@@ -1,14 +1,10 @@
 <script>
   let {
     orgName = 'Chester Christian Pantry',
-    onEnterNonprofit = () => {}
+    onEnterNonprofit = () => {},
+    onEnterBusiness = () => {}
   } = $props();
 
-  let businessNotice = $state('');
-
-  function handleBusinessClick() {
-    businessNotice = 'Business views are out of scope for this nonprofit skeleton.';
-  }
 </script>
 
 <section class="home-page" aria-labelledby="home-hero-title">
@@ -64,15 +60,11 @@
             <li>View impact totals &amp; earn community badges</li>
           </ul>
 
-          <button type="button" class="role-btn btn-business" onclick={handleBusinessClick}>
+          <button type="button" class="role-btn btn-business" onclick={onEnterBusiness}>
             Enter Business Dashboard →
           </button>
 
-          {#if businessNotice}
-            <p class="scope-note" role="status">{businessNotice}</p>
-          {:else}
-            <p class="demo-account">Demo account: Maple Street Bakery</p>
-          {/if}
+          <p class="demo-account">Demo account: Maple Street Bakery</p>
         </div>
       </article>
 
@@ -358,8 +350,7 @@
     background: #B45309;
   }
 
-  .demo-account,
-  .scope-note {
+  .demo-account {
     margin: 12px 0 0;
     text-align: center;
     font-size: 12px;
@@ -367,11 +358,6 @@
 
   .demo-account {
     color: #78716C;
-  }
-
-  .scope-note {
-    color: #92400E;
-    font-weight: 600;
   }
 
   .home-footer {

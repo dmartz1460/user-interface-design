@@ -4,7 +4,12 @@
   import NonprofitPickups from './lib/NonprofitPickups.svelte';
   import NonprofitNeedsProfile from './lib/NonprofitNeedsProfile.svelte';
   import ClaimModal from './lib/ClaimModal.svelte';
+  import BusinessDashboard from './lib/BusinessDashboard.svelte';
+  import BusinessTemplates from './lib/BusinessTemplates.svelte';
+  import BusinessImpact from './lib/BusinessImpact.svelte';
+  import PostModal from './lib/PostModal.svelte';
   import {
+    BUSINESS_TEMPLATES,
     cloneInitialDonations,
     cloneInitialProfile,
     matchesNeedsProfile
@@ -13,9 +18,18 @@
   let activeScreen = $state('home');
   let donations = $state(cloneInitialDonations());
   let profile = $state(cloneInitialProfile());
+  let templates = $state(BUSINESS_TEMPLATES.map((template) => ({ ...template })));
   let claimTarget = $state(null);
+  let postModalOpen = $state(false);
+  let postTemplate = $state(null);
   let toastMessage = $state('');
   let toastTimer;
+
+  const BUSINESS_TABS = [
+    { id: 'business-dashboard', label: 'Dashboard' },
+    { id: 'business-templates', label: 'Templates' },
+    { id: 'business-impact', label: 'Impact & Badge' }
+  ];
 
   const NONPROFIT_TABS = [
     { id: 'matched', label: 'Matched Food' },
@@ -34,6 +48,101 @@
   function navigateTo(screen) {
     activeScreen = screen;
     claimTarget = null;
+    postModalOpen = false;
+    postTemplate = null;
+  }
+
+  let isBusinessScreen = $derived(
+    BUSINESS_TABS.some((tab) => tab.id === activeScreen)
+  );
+
+  function openPostModal(template = null) {
+    postTemplate = template;
+    postModalOpen = true;
+  }
+
+  function getDaysFromToday(dateValue) {
+    const selected = new Date(`${dateValue}T12:00:00`);
+    const today = new Date();
+    today.setHours(12, 0, 0, 0);
+    return Math.max(0, Math.round((selected.getTime() - today.getTime()) / 86400000));
+  }
+
+  function handleBusinessPost(post) {
+    const newDonation = {
+      id: `business-${Date.now()}-${donations.length}`,
+      status: 'Available',
+      title: post.title,
+      categoryId: post.categoryId,
+      categoryLabel: post.categoryLabel,
+      storage: post.storage,
+      donorName: 'Maple Street Bakery',
+      address: '112 Maple St',
+      distance: '1.8 mi',
+      pickupDate: post.pickupDate,
+      pickupTimeSlot: post.pickupTimeSlot,
+      windowLabel: post.pickupWindow,
+      slotDayLabel: '',
+      slots: [post.pickupWindow],
+      packaging: post.notes || 'Prepared for pickup',
+      instructions: post.pickupLocation,
+      scheduledSlot: '',
+      volunteerNote: '',
+      completedDate: ''
+    };
+
+    donations = [newDonation, ...donations];
+
+    if (post.saveAsTemplate) {
+      const savedTemplate = {
+        id: post.templateId || `template-${Date.now()}-${templates.length}`,
+        categoryId: post.categoryId,
+        categoryLabel: post.categoryLabel,
+        name: post.templateName || post.description,
+        description: post.description,
+        quantity: post.quantity,
+        storage: post.storage,
+        pickupWindow: post.pickupWindow,
+        pickupDayOffset: getDaysFromToday(post.pickupDate),
+        pickupTimeSlot: post.pickupTimeSlot,
+        pickupLocation: post.pickupLocation,
+        notes: post.notes,
+        uses: post.templateId
+          ? (templates.find((template) => template.id === post.templateId)?.uses || 0) + 1
+          : 1
+      };
+
+      templates = post.templateId
+        ? templates.map((template) =>
+            template.id === post.templateId ? savedTemplate : template
+          )
+        : [...templates, savedTemplate];
+    }
+
+    postModalOpen = false;
+    postTemplate = null;
+    showToast('Surplus listing published.');
+  }
+
+  async function handleCopyBadge() {
+    const embed = '<a href="https://dmartz1460.github.io/user-interface-design/"><strong>PlatePledge Community Contributor</strong> — Maple Street Bakery</a>';
+    try {
+      await navigator.clipboard.writeText(embed);
+      showToast('Badge embed copied to clipboard.');
+    } catch (error) {
+      showToast('Could not access the clipboard. Please copy the badge embed manually.');
+    }
+  }
+
+  function handleDownloadBadge() {
+    const badge = `<svg xmlns="http://www.w3.org/2000/svg" width="520" height="300" viewBox="0 0 520 300"><rect width="520" height="300" rx="24" fill="#1B4332"/><circle cx="260" cy="72" r="32" fill="#D97706"/><text x="260" y="83" text-anchor="middle" fill="#fff" font-size="32">★</text><text x="260" y="138" text-anchor="middle" fill="#95D5B2" font-family="Arial,sans-serif" font-size="14" font-weight="700">PLATEPLEDGE PARTNER</text><text x="260" y="180" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="24" font-weight="700">Community Contributor</text><text x="260" y="216" text-anchor="middle" fill="#D8F3DC" font-family="Arial,sans-serif" font-size="17">Maple Street Bakery</text><text x="260" y="254" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="14">185 lb Donated • 12 Gifts</text></svg>`;
+    const url = URL.createObjectURL(new Blob([badge], { type: 'image/svg+xml' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'platepledge-partner-badge.svg';
+    link.click();
+    URL.revokeObjectURL(url);
+    showToast('Printable badge downloaded.');
   }
 
   function openClaimModal(donation) {
@@ -87,9 +196,9 @@
 </script>
 
 <div class="app-shell">
-  <!-- Nonprofit Global Header (shown across all nonprofit screens) -->
+  <!-- Workspace navigation -->
   {#if activeScreen !== 'home'}
-    <header class="nonprofit-navbar">
+    <header class="nonprofit-navbar" class:business-navbar={isBusinessScreen}>
       <div class="navbar-inner">
         <div class="navbar-left">
           <button
@@ -106,11 +215,12 @@
             <span>PlatePledge</span>
           </button>
 
-          <nav class="nonprofit-tabs" aria-label="Nonprofit workspace navigation">
-            {#each NONPROFIT_TABS as tab (tab.id)}
+          <nav class="nonprofit-tabs" aria-label={isBusinessScreen ? 'Business workspace navigation' : 'Nonprofit workspace navigation'}>
+            {#each (isBusinessScreen ? BUSINESS_TABS : NONPROFIT_TABS) as tab (tab.id)}
               <button
                 type="button"
                 class="np-tab"
+                class:business-tab={isBusinessScreen}
                 class:active={activeScreen === tab.id}
                 onclick={() => navigateTo(tab.id)}
               >
@@ -121,7 +231,7 @@
         </div>
 
         <div class="navbar-right">
-          <span class="org-pill">{profile.orgName}</span>
+          <span class="org-pill">{isBusinessScreen ? 'Maple Street Bakery' : profile.orgName}</span>
           <button
             type="button"
             class="logout-btn"
@@ -139,6 +249,7 @@
       <Home
         orgName={profile.orgName}
         onEnterNonprofit={() => navigateTo('matched')}
+        onEnterBusiness={() => navigateTo('business-dashboard')}
       />
     {:else if activeScreen === 'matched'}
       <NonprofitMatched
@@ -162,6 +273,26 @@
         onSaveProfile={handleSaveProfile}
         onViewMatched={() => navigateTo('matched')}
       />
+    {:else if activeScreen === 'business-dashboard'}
+      <BusinessDashboard
+        {donations}
+        {templates}
+        onPost={openPostModal}
+        onQuickPost={openPostModal}
+        onNavigate={navigateTo}
+      />
+    {:else if activeScreen === 'business-templates'}
+      <BusinessTemplates
+        {templates}
+        onNewTemplate={() => openPostModal()}
+        onPostTemplate={openPostModal}
+        onEditTemplate={openPostModal}
+      />
+    {:else if activeScreen === 'business-impact'}
+      <BusinessImpact
+        onCopyBadge={handleCopyBadge}
+        onDownloadBadge={handleDownloadBadge}
+      />
     {/if}
   </main>
 
@@ -171,6 +302,18 @@
       isMatched={matchesNeedsProfile(claimTarget, profile)}
       onCancel={() => (claimTarget = null)}
       onConfirm={handleConfirmClaim}
+    />
+  {/if}
+
+  {#if postModalOpen}
+    <PostModal
+      template={postTemplate}
+      {templates}
+      onCancel={() => {
+        postModalOpen = false;
+        postTemplate = null;
+      }}
+      onPublish={handleBusinessPost}
     />
   {/if}
 
@@ -263,6 +406,19 @@
     height: 4px;
     border-radius: 2px 2px 0 0;
     background: #D97706;
+  }
+
+  .business-tab.active {
+    color: #1B4332;
+  }
+
+  .business-tab.active::after {
+    background: #1B4332;
+  }
+
+  .business-navbar .org-pill {
+    background: #D8F3DC;
+    color: #1B4332;
   }
 
   .navbar-right {
