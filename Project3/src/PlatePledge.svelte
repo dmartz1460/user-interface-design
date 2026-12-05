@@ -28,7 +28,7 @@
   const BUSINESS_TABS = [
     { id: 'business-dashboard', label: 'Dashboard' },
     { id: 'business-templates', label: 'Templates' },
-    { id: 'business-impact', label: 'Impact & Badge' }
+    { id: 'business-impact', label: 'Impact & Badges' }
   ];
 
   const NONPROFIT_TABS = [

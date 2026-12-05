@@ -57,7 +57,6 @@
     <section class="donations-section" aria-labelledby="active-donations-title">
       <div class="section-heading">
         <h2 id="active-donations-title">Active Donations ({businessDonations.length})</h2>
-        <span>Shared 5-stage lifecycle</span>
       </div>
 
       {#if businessDonations.length === 0}
@@ -93,7 +92,6 @@
 
     <aside class="impact-panel" aria-labelledby="impact-panel-title">
       <h2 id="impact-panel-title">Your Community Impact</h2>
-      <p class="simulated">Simulated prototype totals</p>
       <div class="metric-grid">
         <div class="metric"><strong>12</strong><span>Completed</span></div>
         <div class="metric"><strong>185 lb</strong><span>Food Donated</span></div>
@@ -192,12 +190,6 @@
     font-size: 17px;
   }
 
-  .section-heading > span,
-  .simulated {
-    color: #78716C;
-    font-size: 11px;
-  }
-
   .donation-card,
   .impact-panel,
   .empty-card {
@@ -263,9 +255,11 @@
     font-size: 10px;
   }
 
-  .impact-panel { padding: 18px; }
-  .impact-panel h2 { margin: 0; color: #1B4332; font-size: 15px; }
-  .simulated { margin: 4px 0 12px; }
+  .impact-panel {
+    margin-top: 30px;
+    padding: 18px;
+  }
+  .impact-panel h2 { margin: 0 0 14px; color: #1B4332; font-size: 15px; }
 
   .metric-grid {
     display: grid;
@@ -338,6 +332,7 @@
 
   @media (max-width: 760px) {
     .dashboard-grid { grid-template-columns: 1fr; }
+    .impact-panel { margin-top: 0; }
   }
 
   @media (max-width: 520px) {

@@ -57,15 +57,29 @@
   }
 
   function makeDraft(source) {
+    if (!source) {
+      return {
+        categoryId: '',
+        title: '',
+        quantity: '',
+        storage: 'Refrigerated',
+        pickupDate: dateByOffset(0),
+        pickupTimeSlot: TIME_SLOTS[16],
+        pickupLocation: '',
+        notes: '',
+        saveAsTemplate: true
+      };
+    }
+
     const pickupTimeSlot = source?.pickupTimeSlot || TIME_SLOTS[16];
     return {
-      categoryId: source?.categoryId || 'mixed-produce',
-      title: source?.description || source?.name || 'Mixed Seasonal Produce',
-      quantity: source?.quantity || '5 lbs',
+      categoryId: source.categoryId || '',
+      title: source.description || source.name || '',
+      quantity: source.quantity || '',
       storage: source?.storage || 'Refrigerated',
       pickupDate: dateByOffset(source?.pickupDayOffset || 0),
       pickupTimeSlot: TIME_SLOTS.includes(pickupTimeSlot) ? pickupTimeSlot : TIME_SLOTS[16],
-      pickupLocation: source?.pickupLocation || 'Back Door',
+      pickupLocation: source?.pickupLocation || '',
       notes: source?.notes || '',
       saveAsTemplate: true
     };
@@ -102,7 +116,7 @@
     const pickupWindow = `${formatPickupDate(draft.pickupDate)}, ${draft.pickupTimeSlot}`;
     const pickupLocation = draft.pickupLocation.trim();
 
-    if (!title || !quantity || !draft.pickupDate || !draft.pickupTimeSlot || !pickupLocation) {
+    if (!draft.categoryId || !title || !quantity || !draft.pickupDate || !draft.pickupTimeSlot || !pickupLocation) {
       validationError = 'Complete all required fields before publishing.';
       return;
     }
@@ -124,6 +138,14 @@
   }
 
   function chooseTemplate(id) {
+    if (selectedTemplateId === id) {
+      draft = makeDraft(null);
+      selectedTemplateId = null;
+      templateName = '';
+      validationError = '';
+      return;
+    }
+
     const selectedTemplate = templates.find((item) => item.id === id);
     if (!selectedTemplate) return;
     draft = makeDraft(selectedTemplate);
@@ -138,8 +160,7 @@
   <div class="post-modal" role="dialog" aria-modal="true" aria-labelledby="post-modal-title">
     <header class="modal-header">
       <h2 id="post-modal-title">Post Surplus Food</h2>
-      <div>
-        <span>~30 sec</span>
+      <div class="modal-close">
         <button type="button" aria-label="Close post dialog" onclick={onCancel}>✕</button>
       </div>
     </header>
@@ -148,11 +169,11 @@
       <fieldset class="template-options">
         <legend>AUTO-FILL FROM TEMPLATE</legend>
         <div>
-          <button type="button" class:chosen={selectedTemplateId === 'template-bread'} onclick={() => chooseTemplate('template-bread')}>
-            ↻ End-of-Day Bread
+          <button type="button" class:chosen={selectedTemplateId === 'template-bread'} aria-pressed={selectedTemplateId === 'template-bread'} onclick={() => chooseTemplate('template-bread')}>
+            End-of-Day Bread
           </button>
-          <button type="button" class:chosen={selectedTemplateId === 'template-produce'} onclick={() => chooseTemplate('template-produce')}>
-            ✓ 5 lb Produce Box
+          <button type="button" class:chosen={selectedTemplateId === 'template-produce'} aria-pressed={selectedTemplateId === 'template-produce'} onclick={() => chooseTemplate('template-produce')}>
+            5 lb Produce Box
           </button>
         </div>
       </fieldset>
@@ -167,7 +188,7 @@
               aria-pressed={draft.categoryId === category.id}
               onclick={() => (draft.categoryId = category.id)}
             >
-              {draft.categoryId === category.id ? '✓ ' : ''}{category.label}
+              {category.label}
             </button>
           {/each}
         </div>
@@ -175,18 +196,18 @@
 
       <div class="field-grid description-grid">
         <label>
-          <span>ITEM DESCRIPTION *</span>
-          <input bind:value={draft.title} required maxlength="100" />
+          <span>ITEM DESCRIPTION <em>*</em></span>
+          <input bind:value={draft.title} required maxlength="100" placeholder="e.g. Mixed Seasonal Produce" />
         </label>
         <label>
-          <span>QUANTITY *</span>
-          <input bind:value={draft.quantity} required maxlength="30" />
+          <span>QUANTITY <em>*</em></span>
+          <input bind:value={draft.quantity} required maxlength="30" placeholder="e.g. 5 lbs" />
         </label>
       </div>
 
       <div class="field-grid schedule-grid">
         <label>
-          <span>PICKUP DATE *</span>
+          <span>PICKUP DATE <em>*</em></span>
           <input
             type="date"
             bind:value={draft.pickupDate}
@@ -195,7 +216,7 @@
           />
         </label>
         <label>
-          <span>PICKUP TIMESLOT *</span>
+          <span>PICKUP TIMESLOT <em>*</em></span>
           <select bind:value={draft.pickupTimeSlot} required>
             {#each TIME_SLOTS as slot (slot)}
               <option value={slot}>{slot}</option>
@@ -206,7 +227,7 @@
 
       <div class="field-grid pickup-grid">
         <label>
-          <span>HANDLING / STORAGE *</span>
+          <span>HANDLING / STORAGE <em>*</em></span>
           <select bind:value={draft.storage}>
             <option>Dry / Cool</option>
             <option>Refrigerated</option>
@@ -214,8 +235,8 @@
           </select>
         </label>
         <label>
-          <span>PICKUP LOCATION *</span>
-          <input bind:value={draft.pickupLocation} required maxlength="80" />
+          <span>PICKUP LOCATION <em>*</em></span>
+          <input bind:value={draft.pickupLocation} required maxlength="80" placeholder="e.g. Back Door" />
         </label>
       </div>
 
@@ -275,7 +296,7 @@
     justify-content: space-between;
   }
   .modal-header h2 { margin: 0; font-size: 16px; }
-  .modal-header div { display: flex; align-items: center; gap: 7px; color: #95D5B2; font-size: 11px; font-weight: 700; }
+  .modal-close { display: flex; align-items: center; }
   .modal-header button { padding: 4px; border: 0; background: transparent; color: #95D5B2; font-weight: 700; }
 
   .modal-content {
@@ -294,7 +315,8 @@
     font-weight: 700;
     letter-spacing: 0.02em;
   }
-  legend span { color: #D97706; }
+  legend span,
+  label > span em { color: #B91C1C; font-style: normal; }
 
   .template-options > div { display: flex; flex-wrap: wrap; gap: 8px; }
   .template-options button {

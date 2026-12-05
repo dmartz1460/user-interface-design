@@ -13,7 +13,7 @@
 <section class="impact-page" aria-labelledby="impact-title">
   <header class="page-heading">
     <h1 id="impact-title">Community Impact &amp; Recognition</h1>
-    <p>Earned badges are based on transparent, completed donation milestones (simulated prototype data).</p>
+    <p>Earned badges are based on transparent, completed donation milestones.</p>
   </header>
 
   <div class="impact-grid">

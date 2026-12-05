@@ -47,8 +47,8 @@
     <div>
       <h2>Keep listings broad — skip item-by-item counting</h2>
       <p>
-        Posting general categories like “5 lbs. Mixed Produce” takes seconds and automatically matches
-        <br class="desktop-break" /> with nearby nonprofits whose Needs Profiles include those produce categories.
+        List broad categories and approximate amounts (for example, “5 lbs. Mixed Produce”). PlatePledge matches
+        <br class="desktop-break" /> each listing with nonprofits whose needs and pickup capacity fit.
       </p>
     </div>
   </aside>
@@ -85,7 +85,7 @@
     border-radius: 9px;
     background: #1B4332;
     color: #FFFFFF;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
   }
 
@@ -93,12 +93,12 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
+    align-items: start;
   }
 
   .template-card {
     position: relative;
     overflow: hidden;
-    min-height: 305px;
     padding: 21px 17px 18px;
     border: 1px solid #E7E5E4;
     border-radius: 14px;
@@ -118,18 +118,18 @@
     border-radius: 999px;
     background: #D8F3DC;
     color: #1B4332;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
   }
   .category-pill.prepared { background: #FEF3C7; color: #92400E; }
-  .use-count { color: #78716C; font-size: 10px; white-space: nowrap; }
+  .use-count { color: #78716C; font-size: 12px; white-space: nowrap; }
 
-  .template-card h2 { margin: 16px 0 5px; font-size: 15px; }
-  .description { min-height: 17px; margin: 0; color: #57534E; font-size: 11px; }
+  .template-card h2 { margin: 14px 0 5px; font-size: 18px; }
+  .description { margin: 0; color: #57534E; font-size: 14px; }
   .divider { height: 1px; margin: 14px 0; background: #E7E5E4; }
 
   dl { margin: 0; display: grid; gap: 10px; }
-  dl div { display: flex; gap: 4px; font-size: 11px; }
+  dl div { display: flex; gap: 4px; font-size: 13px; }
   dt { font-weight: 700; }
   dd { margin: 0; color: #44403C; }
 
@@ -137,8 +137,7 @@
     display: grid;
     grid-template-columns: 1fr 60px;
     gap: 8px;
-    margin-top: auto;
-    padding-top: 20px;
+    margin-top: 14px;
   }
   .post-now { min-height: 38px; }
   .edit-template {
@@ -146,7 +145,7 @@
     border-radius: 8px;
     background: #FAF8F5;
     color: #44403C;
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 700;
   }
 
@@ -173,8 +172,8 @@
     font-size: 20px;
     font-weight: 700;
   }
-  .tip-card h2 { margin: 0 0 5px; font-size: 13px; }
-  .tip-card p { margin: 0; color: #57534E; font-size: 11px; line-height: 1.5; }
+  .tip-card h2 { margin: 0 0 7px; font-size: 16px; }
+  .tip-card p { margin: 0; color: #57534E; font-size: 14px; line-height: 1.55; }
 
   @media (max-width: 760px) {
     .template-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
