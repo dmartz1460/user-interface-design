@@ -1,4 +1,5 @@
 <script>
+  import { onMount } from 'svelte';
   import Home from './lib/Home.svelte';
   import NonprofitMatched from './lib/NonprofitMatched.svelte';
   import NonprofitPickups from './lib/NonprofitPickups.svelte';
@@ -15,7 +16,44 @@
     matchesNeedsProfile
   } from './lib/mockData.js';
 
-  let activeScreen = $state('home');
+  const SCREEN_ROUTES = {
+    home: '/',
+    matched: '/nonprofit/matched',
+    pickups: '/nonprofit/pickups',
+    needs: '/nonprofit/needs',
+    'business-dashboard': '/business/dashboard',
+    'business-templates': '/business/templates',
+    'business-impact': '/business/impact'
+  };
+
+  function getScreenFromHash() {
+    const route = window.location.hash.slice(1) || SCREEN_ROUTES.home;
+    return Object.entries(SCREEN_ROUTES).find(([, path]) => path === route)?.[0] || 'home';
+  }
+
+  function resetTransientUI() {
+    claimTarget = null;
+    postModalOpen = false;
+    postTemplate = null;
+  }
+
+  function syncScreenFromHash() {
+    const screen = getScreenFromHash();
+    const route = SCREEN_ROUTES[screen];
+
+    if (window.location.hash.slice(1) !== route) {
+      window.history.replaceState(
+        null,
+        '',
+        `${window.location.pathname}${window.location.search}#${route}`
+      );
+    }
+
+    activeScreen = screen;
+    resetTransientUI();
+  }
+
+  let activeScreen = $state(getScreenFromHash());
   let donations = $state(cloneInitialDonations());
   let profile = $state(cloneInitialProfile());
   let templates = $state(BUSINESS_TEMPLATES.map((template) => ({ ...template })));
@@ -24,6 +62,13 @@
   let postTemplate = $state(null);
   let toastMessage = $state('');
   let toastTimer;
+
+  onMount(() => {
+    syncScreenFromHash();
+    window.addEventListener('hashchange', syncScreenFromHash);
+
+    return () => window.removeEventListener('hashchange', syncScreenFromHash);
+  });
 
   const BUSINESS_TABS = [
     { id: 'business-dashboard', label: 'Dashboard' },
@@ -46,10 +91,17 @@
   }
 
   function navigateTo(screen) {
+    const route = SCREEN_ROUTES[screen];
+    if (!route) {
+      throw new Error(`Unknown screen: ${screen}`);
+    }
+
     activeScreen = screen;
-    claimTarget = null;
-    postModalOpen = false;
-    postTemplate = null;
+    resetTransientUI();
+
+    if (window.location.hash !== `#${route}`) {
+      window.location.hash = route;
+    }
   }
 
   let isBusinessScreen = $derived(
