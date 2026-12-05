@@ -145,6 +145,92 @@ export const INITIAL_DONATIONS = [
     scheduledSlot: 'Last Friday, 4:30 PM',
     volunteerNote: '',
     completedDate: 'Last Friday'
+  },
+  {
+    id: 'don-7',
+    status: 'Available',
+    title: '5 lbs. Mixed Café Produce',
+    categoryId: 'mixed-produce',
+    categoryLabel: 'Mixed Produce',
+    storage: 'Refrigerated',
+    donorName: 'Maple Street Bakery',
+    address: '112 Maple St',
+    distance: '1.8 mi',
+    windowLabel: 'Tomorrow, 9:00–11:00 AM',
+    slotDayLabel: 'TOMORROW',
+    slots: ['9:00–9:30 AM', '9:30–10:00 AM', '10:00–11:00 AM'],
+    packaging: '2 stackable crates',
+    instructions: 'Back Door',
+    scheduledSlot: '',
+    volunteerNote: '',
+    completedDate: ''
+  },
+  {
+    id: 'don-8',
+    status: 'Collected',
+    title: '8 lbs. Packaged Sandwiches',
+    categoryId: 'prepared-food',
+    categoryLabel: 'Prepared Food',
+    storage: 'Refrigerated',
+    donorName: 'Maple Street Bakery',
+    address: '112 Maple St',
+    distance: '1.8 mi',
+    windowLabel: 'Today, 1:00–2:00 PM',
+    slotDayLabel: 'TODAY',
+    slots: [],
+    packaging: 'Wrapped grab-and-go boxes',
+    instructions: 'Side Door',
+    scheduledSlot: 'Today, 1:15 PM',
+    volunteerNote: '',
+    completedDate: ''
+  }
+];
+
+export const BUSINESS_TEMPLATES = [
+  {
+    id: 'template-bread',
+    categoryId: 'bread',
+    categoryLabel: 'Bread',
+    name: 'End-of-Day Bread',
+    description: 'Assorted loaves & dinner rolls',
+    quantity: '15 lbs',
+    storage: 'Dry / Cool',
+    pickupWindow: 'Today, 4:00–6:00 PM',
+    pickupDayOffset: 0,
+    pickupTimeSlot: '4:00–4:30 PM',
+    pickupLocation: 'Back Counter',
+    notes: '',
+    uses: 8
+  },
+  {
+    id: 'template-produce',
+    categoryId: 'mixed-produce',
+    categoryLabel: 'Mixed Produce',
+    name: '5 lb Produce Box',
+    description: 'Fresh surplus greens & veggies',
+    quantity: '5 lbs',
+    storage: 'Refrigerated',
+    pickupWindow: 'Tomorrow, 9:00–11:00 AM',
+    pickupDayOffset: 1,
+    pickupTimeSlot: '9:00–9:30 AM',
+    pickupLocation: 'Back Door',
+    notes: '2 stackable crates • Washed and ready for distribution',
+    uses: 5
+  },
+  {
+    id: 'template-sandwiches',
+    categoryId: 'prepared-food',
+    categoryLabel: 'Prepared Food',
+    name: 'Café Sandwiches',
+    description: 'Wrapped grab-and-go boxes',
+    quantity: '8 lbs',
+    storage: 'Refrigerated',
+    pickupWindow: 'Today, 5:00–6:00 PM',
+    pickupDayOffset: 0,
+    pickupTimeSlot: '5:00–5:30 PM',
+    pickupLocation: 'Side Door',
+    notes: '',
+    uses: 3
   }
 ];
 
