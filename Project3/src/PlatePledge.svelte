@@ -9,12 +9,16 @@
   import BusinessTemplates from './lib/BusinessTemplates.svelte';
   import BusinessImpact from './lib/BusinessImpact.svelte';
   import PostModal from './lib/PostModal.svelte';
+  import { matchesNeedsProfile } from './lib/mockData.js';
   import {
-    BUSINESS_TEMPLATES,
-    cloneInitialDonations,
-    cloneInitialProfile,
-    matchesNeedsProfile
-  } from './lib/mockData.js';
+    addDonation,
+    donations,
+    profile,
+    saveTemplate,
+    templates,
+    updateDonation,
+    updateProfile
+  } from './lib/backend.js';
 
   const SCREEN_ROUTES = {
     home: '/',
@@ -54,9 +58,6 @@
   }
 
   let activeScreen = $state(getScreenFromHash());
-  let donations = $state(cloneInitialDonations());
-  let profile = $state(cloneInitialProfile());
-  let templates = $state(BUSINESS_TEMPLATES.map((template) => ({ ...template })));
   let claimTarget = $state(null);
   let postModalOpen = $state(false);
   let postTemplate = $state(null);
@@ -122,7 +123,7 @@
 
   function handleBusinessPost(post) {
     const newDonation = {
-      id: `business-${Date.now()}-${donations.length}`,
+      id: `business-${Date.now()}-${$donations.length}`,
       status: 'Available',
       title: post.title,
       categoryId: post.categoryId,
@@ -143,11 +144,11 @@
       completedDate: ''
     };
 
-    donations = [newDonation, ...donations];
+    addDonation(newDonation);
 
     if (post.saveAsTemplate) {
       const savedTemplate = {
-        id: post.templateId || `template-${Date.now()}-${templates.length}`,
+        id: post.templateId || `template-${Date.now()}-${$templates.length}`,
         categoryId: post.categoryId,
         categoryLabel: post.categoryLabel,
         name: post.templateName || post.description,
@@ -160,15 +161,11 @@
         pickupLocation: post.pickupLocation,
         notes: post.notes,
         uses: post.templateId
-          ? (templates.find((template) => template.id === post.templateId)?.uses || 0) + 1
+          ? ($templates.find((template) => template.id === post.templateId)?.uses || 0) + 1
           : 1
       };
 
-      templates = post.templateId
-        ? templates.map((template) =>
-            template.id === post.templateId ? savedTemplate : template
-          )
-        : [...templates, savedTemplate];
+      saveTemplate(savedTemplate);
     }
 
     postModalOpen = false;
@@ -202,47 +199,27 @@
   }
 
   function handleConfirmClaim({ id, scheduledSlot, volunteerNote }) {
-    donations = donations.map((item) =>
-      item.id === id
-        ? {
-            ...item,
-            status: 'Pickup Scheduled',
-            scheduledSlot,
-            volunteerNote
-          }
-        : item
-    );
+    updateDonation(id, {
+      status: 'Pickup Scheduled',
+      scheduledSlot,
+      volunteerNote
+    });
     claimTarget = null;
     showToast(`Pickup scheduled for ${scheduledSlot}`);
   }
 
   function handleConfirmCollection(id) {
-    donations = donations.map((item) =>
-      item.id === id
-        ? {
-            ...item,
-            status: 'Collected'
-          }
-        : item
-    );
+    updateDonation(id, { status: 'Collected' });
     showToast('Collection confirmed.');
   }
 
   function handleCompletePickup(id) {
-    donations = donations.map((item) =>
-      item.id === id
-        ? {
-            ...item,
-            status: 'Completed',
-            completedDate: 'Today'
-          }
-        : item
-    );
+    updateDonation(id, { status: 'Completed', completedDate: 'Today' });
     showToast('Pickup completed and added to history.');
   }
 
   function handleSaveProfile(updatedProfile) {
-    profile = updatedProfile;
+    updateProfile(updatedProfile);
     showToast('Needs profile updated.');
   }
 </script>
@@ -283,7 +260,7 @@
         </div>
 
         <div class="navbar-right">
-          <span class="org-pill">{isBusinessScreen ? 'Maple Street Bakery' : profile.orgName}</span>
+          <span class="org-pill">{isBusinessScreen ? 'Maple Street Bakery' : $profile.orgName}</span>
           <button
             type="button"
             class="logout-btn"
@@ -299,20 +276,20 @@
   <main class="main-content">
     {#if activeScreen === 'home'}
       <Home
-        orgName={profile.orgName}
+        orgName={$profile.orgName}
         onEnterNonprofit={() => navigateTo('matched')}
         onEnterBusiness={() => navigateTo('business-dashboard')}
       />
     {:else if activeScreen === 'matched'}
       <NonprofitMatched
-        {donations}
-        {profile}
+        donations={$donations}
+        profile={$profile}
         onOpenClaim={openClaimModal}
         onNavigate={navigateTo}
       />
     {:else if activeScreen === 'pickups'}
       <NonprofitPickups
-        {donations}
+        donations={$donations}
         onSchedulePickup={openClaimModal}
         onConfirmCollection={handleConfirmCollection}
         onCompletePickup={handleCompletePickup}
@@ -320,22 +297,22 @@
       />
     {:else if activeScreen === 'needs'}
       <NonprofitNeedsProfile
-        {profile}
-        {donations}
+        profile={$profile}
+        donations={$donations}
         onSaveProfile={handleSaveProfile}
         onViewMatched={() => navigateTo('matched')}
       />
     {:else if activeScreen === 'business-dashboard'}
       <BusinessDashboard
-        {donations}
-        {templates}
+        donations={$donations}
+        templates={$templates}
         onPost={openPostModal}
         onQuickPost={openPostModal}
         onNavigate={navigateTo}
       />
     {:else if activeScreen === 'business-templates'}
       <BusinessTemplates
-        {templates}
+        templates={$templates}
         onNewTemplate={() => openPostModal()}
         onPostTemplate={openPostModal}
         onEditTemplate={openPostModal}
@@ -351,7 +328,7 @@
   {#if claimTarget}
     <ClaimModal
       donation={claimTarget}
-      isMatched={matchesNeedsProfile(claimTarget, profile)}
+      isMatched={matchesNeedsProfile(claimTarget, $profile)}
       onCancel={() => (claimTarget = null)}
       onConfirm={handleConfirmClaim}
     />
@@ -360,7 +337,7 @@
   {#if postModalOpen}
     <PostModal
       template={postTemplate}
-      {templates}
+      templates={$templates}
       onCancel={() => {
         postModalOpen = false;
         postTemplate = null;
