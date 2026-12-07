@@ -62,8 +62,7 @@
     <div>
       <h2>Keep listings broad — skip item-by-item counting</h2>
       <p>
-        List broad categories and approximate amounts (for example, “5 lbs. Mixed Produce”). PlatePledge matches
-        <br class="desktop-break" /> each listing with nonprofits whose needs and pickup capacity fit.
+        List broad categories and approximate amounts (for example, “5 lbs. Mixed Produce”). PlatePledge matches each listing with nonprofits whose needs and pickup capacity fit.
       </p>
     </div>
   </aside>
