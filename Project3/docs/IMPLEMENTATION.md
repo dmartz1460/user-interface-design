@@ -20,6 +20,8 @@ Future work and the role of AI is also covered in this document.
 
 ## Svelte Architecture
 
+This PlatePledge prototype is built using Svelte, JavaScript, HTML, and CSS. The `PlatePledge` component manages navigation between the homepage, nonprofit screens, and business screens. Feature screens, Modals, and helper functions are organized as child components under `src/lib/`. Shared data for donations, the nonprofit needs profile, and business templates is held in a writable Svelte store in `src/lib/backend.js`, initialized from `src/lib/mockData.js`.
+
 ## Prototype Navigation and Role Selection
 
 The first iteration of the PlatePledge prototype allows a user to navigate between the business and nonprofit roles using the website's homepage. This homepage explains the purpose of the two roles and provides navigation to a role's dashboard. A user can also navigate back to the site's homepage by clicking on the `PlatePledge` logo or the `Logout` buttons at the top of the screen. Both roles share the same prototype dataset which allows a user to view nonprofit and business actions within the same test suite. 
@@ -62,6 +64,34 @@ Posting a new donation listing is as simple as clicking on the `Post Surplus Foo
 </p>
 
 ## Non-Profit Implementation
+
+To enter the Non-Profit section of the application, a user that wants to claim surplus food from a business, click `Enter Nonprofit Dashboard` from the home screen. The header of the Nonprofit landing page contains three tabs:
+- **Matched Food**: shows nearby posted donations that match with the non-profit's needs profile
+- **Pickups**: list of completed pickups, and a window to manage upcoming pickups
+- **Needs Profile**: selection box for desired food types, used by the matching process
+
+At first glance, the dashboard displays a list of nearby matched food donations, with a `Review & Claim` button attached to each item. Clicking this button brings up a window with more details and the option to schedule a pickup. This screen also displays upcoming pickups and active needs, pulling basic information from the other two tabs. 
+
+<p align="center">
+    <img src="screenshots/nonprofit_dashboard.png" width="850px"></img>
+</p>
+<p align="center">
+    <img src="screenshots/component_claim.png" width="450px"></img>
+</p>
+
+The `Pickups` tab shows a list of all donations currently in the claim process for the non-profit. Each donation shows it's status and includes a button to move that donation into the next stage of the claim process. Once an item has been claimed, the non-profit must schedule a time for pickup. AFter pickup, the non-profit is asked to confirm the collection before marking that claim as complete, which moves the item down to the Completed Pickups list at the bottom of the page. 
+
+<p align="center">
+    <img src="screenshots/nonprofit_pickups.png" width="850px"></img>
+</p>
+
+The `Needs Profile` tab lets a nonprofit describe the food its pantry can use by selecting produce categories and staples, adding custom food needs, and entering its pantry distribution day and capacity. A live preview shows available business listings that match the current selections. Saving the profile updates the shared data used by the Matched Food screen; custom needs are matched against listing titles and categories.
+
+<p align="center">
+    <img src="screenshots/nonprofit_needsprofile.png" width="850px"></img>
+</p>
+
+
 
 ## Future Work
 
