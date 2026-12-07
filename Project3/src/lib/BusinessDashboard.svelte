@@ -1,9 +1,12 @@
 <script>
+  import { computeBusinessImpact } from './mockData.js';
+
   let {
     donations = [],
     templates = [],
     onPost = () => {},
     onQuickPost = () => {},
+    onCompleteDonation = () => {},
     onNavigate = () => {}
   } = $props();
 
@@ -19,6 +22,8 @@
   let businessDonations = $derived(
     donations.filter((item) => item.donorName === BUSINESS_NAME && item.status !== 'Completed')
   );
+
+  let impact = $derived(computeBusinessImpact(donations, BUSINESS_NAME));
 
   function donationHint(donation) {
     if (donation.status === 'Pickup Scheduled') {
@@ -75,16 +80,31 @@
               </span>
             </div>
             <p class="donation-meta">
-              {donation.status === 'Pickup Scheduled' && donation.scheduledSlot
-                ? `Claimed by Chester Christian Pantry • ${donation.scheduledSlot} • ${donation.storage}`
-                : `${donation.categoryLabel} • ${donation.storage} • ${donation.windowLabel}`}
+              {#if donation.status === 'Pickup Scheduled' && donation.scheduledSlot}
+                Claimed by {donation.claimedBy || 'Chester Christian Pantry'} • {donation.scheduledSlot} • {donation.storage}
+              {:else if donation.status === 'Collected'}
+                Collected by {donation.claimedBy || 'Hope Community Shelter'} • {donation.scheduledSlot || donation.windowLabel} • {donation.storage}
+              {:else}
+                {donation.categoryLabel} • {donation.storage} • {donation.windowLabel}
+              {/if}
             </p>
             <div class="lifecycle" aria-label={`Step ${step} of 5`}>
               {#each [1, 2, 3, 4, 5] as stage}
                 <span class:complete={stage < step} class:current={stage === step}></span>
               {/each}
             </div>
-            <p class="donation-hint">{donationHint(donation)}</p>
+            <div class="donation-footer">
+              <p class="donation-hint">{donationHint(donation)}</p>
+              {#if donation.status === 'Collected'}
+                <button
+                  type="button"
+                  class="closeout-button"
+                  onclick={() => onCompleteDonation(donation.id)}
+                >
+                  Close Out Donation ✓
+                </button>
+              {/if}
+            </div>
           </article>
         {/each}
       {/if}
@@ -93,20 +113,22 @@
     <aside class="impact-panel" aria-labelledby="impact-panel-title">
       <h2 id="impact-panel-title">Your Community Impact</h2>
       <div class="metric-grid">
-        <div class="metric"><strong>12</strong><span>Completed</span></div>
-        <div class="metric"><strong>185 lb</strong><span>Food Donated</span></div>
+        <div class="metric"><strong>{impact.completedCount}</strong><span>Completed</span></div>
+        <div class="metric"><strong>{impact.totalLbs} lb</strong><span>Food Donated</span></div>
       </div>
-      <div class="partners">3 Community Organizations</div>
+      <div class="partners">
+        {impact.partnerCount} Community {impact.partnerCount === 1 ? 'Organization' : 'Organizations'}
+      </div>
       <div class="recognition">
         <div class="recognition-heading">
           <span class="star" aria-hidden="true">★</span>
           <div>
             <span class="eyebrow">CURRENT RECOGNITION</span>
-            <strong>Community Contributor</strong>
+            <strong>{impact.currentBadge}</strong>
           </div>
         </div>
-        <p>3 more donations → Reliable Partner</p>
-        <div class="progress"><span></span></div>
+        <p>{impact.dashboardHint}</p>
+        <div class="progress"><span style={`width: ${impact.progressPercent}%`}></span></div>
         <button type="button" onclick={() => onNavigate('business-impact')}>View Badge &amp; Embed →</button>
       </div>
     </aside>
@@ -249,10 +271,33 @@
   .lifecycle span.complete { background: #1B4332; }
   .lifecycle span.current { background: #D97706; }
 
+  .donation-footer {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
   .donation-hint {
-    margin: 8px 0 0;
+    margin: 0;
     color: #78716C;
     font-size: 10px;
+  }
+
+  .closeout-button {
+    padding: 5px 11px;
+    border: 0;
+    border-radius: 7px;
+    background: #1B4332;
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .closeout-button:hover {
+    background: #143326;
   }
 
   .impact-panel {
@@ -314,8 +359,8 @@
   .eyebrow { color: #B45309; font-size: 9px; font-weight: 700; }
   .recognition-heading strong { color: #78350F; font-size: 12px; }
   .recognition p { margin: 12px 0 8px; color: #78350F; font-size: 10px; }
-  .progress { height: 7px; border-radius: 4px; background: #FDE68A; }
-  .progress span { display: block; width: 80%; height: 100%; border-radius: inherit; background: #D97706; }
+  .progress { height: 7px; border-radius: 4px; background: #FDE68A; overflow: hidden; }
+  .progress span { display: block; height: 100%; border-radius: inherit; background: #D97706; transition: width 0.25s ease; }
   .recognition button {
     display: block;
     margin: 12px auto 0;

@@ -41,10 +41,13 @@
       return;
     }
     const isSlotOption = donation.slots?.includes(selectedSlot);
-    const dayPrefix =
-      isSlotOption && donation.slotDayLabel
-        ? `${donation.slotDayLabel.charAt(0)}${donation.slotDayLabel.slice(1).toLowerCase()}, `
-        : '';
+    const rawDayLabel = donation.pickupDateLabel || donation.slotDayLabel;
+    const formattedDayLabel =
+      donation.pickupDateLabel ||
+      (rawDayLabel
+        ? `${rawDayLabel.charAt(0)}${rawDayLabel.slice(1).toLowerCase()}`
+        : '');
+    const dayPrefix = isSlotOption && formattedDayLabel ? `${formattedDayLabel}, ` : '';
 
     onConfirm({
       id: donation.id,
@@ -126,7 +129,12 @@
           <p class="field-label">
             SELECT PICKUP SLOT ({donation.slotDayLabel || 'WINDOW'}) <span class="req">*</span>
           </p>
-          <div class="slot-grid" role="radiogroup" aria-label="Pickup time slots">
+          <div
+            class="slot-grid"
+            class:four-slots={donation.slots?.length === 4}
+            role="radiogroup"
+            aria-label="Pickup time slots"
+          >
             {#each donation.slots as slot}
               <button
                 type="button"
@@ -342,6 +350,10 @@
     gap: 10px;
   }
 
+  .slot-grid.four-slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .slot-btn {
     min-height: 36px;
     padding: 6px 8px;
@@ -424,7 +436,8 @@
   }
 
   @media (max-width: 480px) {
-    .slot-grid {
+    .slot-grid,
+    .slot-grid.four-slots {
       grid-template-columns: 1fr;
     }
 

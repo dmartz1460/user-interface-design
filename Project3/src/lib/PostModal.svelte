@@ -1,4 +1,10 @@
 <script>
+  import {
+    TWO_HOUR_WINDOWS,
+    normalizeTwoHourWindow,
+    splitWindowIntoHalfHourSlots
+  } from './mockData.js';
+
   let {
     mode = 'post',
     template = null,
@@ -30,22 +36,6 @@
     return toDateInputValue(date);
   }
 
-  function formatTime(totalMinutes) {
-    const hour = Math.floor(totalMinutes / 60) % 24;
-    const minute = totalMinutes % 60;
-    const hour12 = hour % 12 || 12;
-    return `${hour12}:${String(minute).padStart(2, '0')} ${hour < 12 ? 'AM' : 'PM'}`;
-  }
-
-  const TIME_SLOTS = Array.from({ length: 24 }, (_, index) => {
-    const startMinutes = 8 * 60 + index * 30;
-    const start = formatTime(startMinutes);
-    const end = formatTime(startMinutes + 30);
-    const [startTime, startPeriod] = start.split(' ');
-    const [, endPeriod] = end.split(' ');
-    return `${startPeriod === endPeriod ? startTime : start}–${end}`;
-  });
-
   function formatPickupDate(dateValue) {
     const today = dateByOffset(0);
     const tomorrow = dateByOffset(1);
@@ -58,6 +48,11 @@
     }).format(new Date(`${dateValue}T12:00:00`));
   }
 
+  function extractPoundsValue(quantityValue) {
+    const match = String(quantityValue ?? '').match(/(\d+(?:\.\d+)?)/);
+    return match ? match[1] : '';
+  }
+
   function makeDraft(source) {
     if (!source) {
       return {
@@ -66,21 +61,20 @@
         quantity: '',
         storage: 'Refrigerated',
         pickupDate: dateByOffset(0),
-        pickupTimeSlot: TIME_SLOTS[16],
+        pickupTimeSlot: TWO_HOUR_WINDOWS[16],
         pickupLocation: '',
         notes: '',
         saveAsTemplate: false
       };
     }
 
-    const pickupTimeSlot = source?.pickupTimeSlot || TIME_SLOTS[16];
     return {
       categoryId: source.categoryId || '',
       title: source.description || source.name || '',
-      quantity: source.quantity || '',
+      quantity: extractPoundsValue(source.quantity),
       storage: source?.storage || 'Refrigerated',
       pickupDate: dateByOffset(source?.pickupDayOffset || 0),
-      pickupTimeSlot: TIME_SLOTS.includes(pickupTimeSlot) ? pickupTimeSlot : TIME_SLOTS[16],
+      pickupTimeSlot: normalizeTwoHourWindow(source?.pickupTimeSlot || source?.pickupWindow),
       pickupLocation: source?.pickupLocation || '',
       notes: source?.notes || '',
       saveAsTemplate: false
@@ -114,33 +108,47 @@
   function handleSubmit(event) {
     event.preventDefault();
     const title = draft.title.trim();
-    const quantity = draft.quantity.trim();
-    const pickupWindow = `${formatPickupDate(draft.pickupDate)}, ${draft.pickupTimeSlot}`;
+    const rawQuantity =
+      draft.quantity === '' || draft.quantity === null || draft.quantity === undefined
+        ? ''
+        : String(draft.quantity).trim();
+    const numericQuantity = Number(rawQuantity);
+    const pickupDateLabel = formatPickupDate(draft.pickupDate);
+    const pickupWindow = `${pickupDateLabel}, ${draft.pickupTimeSlot}`;
+    const pickupSlots = splitWindowIntoHalfHourSlots(draft.pickupTimeSlot);
     const pickupLocation = draft.pickupLocation.trim();
     const trimmedTemplateName = templateName.trim();
 
     if (
       !draft.categoryId ||
       !title ||
-      !quantity ||
+      !rawQuantity ||
+      !Number.isFinite(numericQuantity) ||
+      numericQuantity <= 0 ||
       !draft.pickupDate ||
       !draft.pickupTimeSlot ||
       !pickupLocation ||
       (mode !== 'post' && !trimmedTemplateName)
     ) {
-      validationError = 'Complete all required fields.';
+      validationError = 'Complete all required fields with a valid weight in lbs.';
       return;
     }
+
+    const normalizedWeight = Math.round(numericQuantity * 100) / 100;
+    const quantity = `${normalizedWeight} lbs`;
 
     const formData = {
       categoryId: draft.categoryId,
       categoryLabel,
       description: title,
       quantity,
+      quantityLbs: normalizedWeight,
       storage: draft.storage,
       pickupDate: draft.pickupDate,
+      pickupDateLabel,
       pickupTimeSlot: draft.pickupTimeSlot,
       pickupWindow,
+      pickupSlots,
       pickupLocation,
       notes: draft.notes.trim()
     };
@@ -246,7 +254,18 @@
         </label>
         <label>
           <span>QUANTITY <em>*</em></span>
-          <input bind:value={draft.quantity} required maxlength="30" placeholder="e.g. 5 lbs" />
+          <div class="quantity-field">
+            <input
+              type="number"
+              bind:value={draft.quantity}
+              min="0.5"
+              step="any"
+              required
+              placeholder="5"
+              aria-label="Quantity in lbs"
+            />
+            <span class="quantity-unit">lbs</span>
+          </div>
         </label>
       </div>
 
@@ -261,14 +280,15 @@
           />
         </label>
         <label>
-          <span>PICKUP TIMESLOT <em>*</em></span>
+          <span>PICKUP TIMESLOT (2-HR WINDOW) <em>*</em></span>
           <select bind:value={draft.pickupTimeSlot} required>
-            {#each TIME_SLOTS as slot (slot)}
+            {#each TWO_HOUR_WINDOWS as slot (slot)}
               <option value={slot}>{slot}</option>
             {/each}
           </select>
         </label>
       </div>
+      <p class="window-hint">Nonprofits can choose any 30-minute slot within this 2-hour window.</p>
 
       <div class="field-grid pickup-grid">
         <label>
@@ -393,8 +413,9 @@
   .category-tags button.selected { border: 1.4px solid #2D6A4F; background: #D8F3DC; color: #1B4332; font-weight: 700; }
 
   .field-grid { display: grid; gap: 10px; }
-  .description-grid { grid-template-columns: minmax(0, 1fr) 105px; }
+  .description-grid { grid-template-columns: minmax(0, 1fr) 128px; }
   .schedule-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .window-hint { margin: -7px 0 0; color: #57534E; font-size: 10.5px; }
   .pickup-grid { grid-template-columns: 125px minmax(0, 1fr); }
   label { min-width: 0; }
   input:not([type="checkbox"]), select {
@@ -408,6 +429,40 @@
     font-size: 11px;
   }
   input:focus, select:focus { outline: 2px solid rgba(45, 106, 79, 0.22); border-color: #2D6A4F; }
+  .quantity-field {
+    display: flex;
+    align-items: stretch;
+    min-height: 35px;
+    border: 1px solid #D6D3D1;
+    border-radius: 8px;
+    background: #FAF8F5;
+    overflow: hidden;
+  }
+  .quantity-field:focus-within {
+    outline: 2px solid rgba(45, 106, 79, 0.22);
+    border-color: #2D6A4F;
+  }
+  .quantity-field input[type="number"] {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  .quantity-field input[type="number"]:focus {
+    outline: none;
+  }
+  .quantity-unit {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 10px;
+    border-left: 1px solid #D6D3D1;
+    background: #EFECE6;
+    color: #44403C;
+    font-size: 11px;
+    font-weight: 700;
+    user-select: none;
+  }
   .save-template { display: flex; align-items: center; gap: 8px; color: #44403C; font-size: 11px; }
   .save-template span { margin: 0; font-size: 11px; font-weight: 400; letter-spacing: 0; }
   .save-template input { width: 16px; height: 16px; accent-color: #1B4332; }

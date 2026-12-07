@@ -1,10 +1,35 @@
-# PlatePledge Design
+# Design
 
 > *Good food deserves a destination.*
 
-## Project Overview
+## Table of Contents
 
-**PlatePledge** is a lightweight food-redistribution platform intended to make it easier for local food businesses to donate surplus food and for smaller community organizations to receive and distribute it.
+- [Overview](#overview)
+- [Problem Framing](#problem-framing)
+    - [The Problem](#the-problem)
+    - [Design Opportunity](#design-opportunity)
+- [Target Users and Personas](#target-users-and-personas)
+    - [Persona A --- Independent Food Business](#persona-a-----independent-food-business)
+    - [Persona B --- Small Community Food Organization](#persona-b-----small-community-food-organization)
+- [User Interview](#user-interview)
+    - [Findings](#findings)
+    - [Takeaways](#takeaways)
+- [Product Principles](#product-principles)
+- [Core Product Concept](#core-product-concept)
+    - [Business Experience](#business-experience)
+    - [Nonprofit Experience](#nonprofit-experience)
+    - [Shared Donation Lifecycle](#shared-donation-lifecycle)
+- [Business Motivation and Recognition](#business-motivation-and-recognition)
+    - [Business Motivations](#business-motivations)
+    - [Example Business Impact Panel](#example-business-impact-panel)
+- [Matching and Donation Information](#matching-and-donation-information)
+    - [Business Listing Fields](#business-listing-fields)
+    - [Nonprofit Profile Fields](#nonprofit-profile-fields)
+- [Project Scope](#project-scope)
+
+## Overview
+
+``PlatePledge`` is a lightweight food-redistribution platform intended to make it easier for local food businesses to donate surplus food and for smaller community organizations to receive and distribute it.
 
 Food waste and food insecurity can exist side by side. Restaurants, bakeries, grocery stores, and other food businesses may have safe, usable surplus food, while food pantries, shelters, and community programs need reliable supplies. PlatePledge aims to reduce the practical and administrative friction between those groups.
 
@@ -17,7 +42,7 @@ PlatePledge is a class-project prototype, not a functioning food-safety, logisti
 
 ## Problem Framing
 
-### The problem
+### The Problem
 
 Usable surplus food may go to waste even when nearby organizations could put it to good use. Connecting a potential donor with a recipient is not necessarily enough: both sides have operational constraints.
 
@@ -25,13 +50,13 @@ For a business, donation may compete with the time and attention needed to run d
 
 For a small nonprofit or community food program, a donation is only useful if it can be collected on time and safely handled. The organization may have limited volunteers, transportation, storage, refrigeration, and administrative capacity.
 
-### Design opportunity
+### Design Opportunity
 
-Explore whether a focused, low-friction interface can make food donation easier to start and easier to sustain---especially for independent businesses and smaller community organizations. While existing solutions for food rescue and surplus redistribution exist, PlatePledge aims to lower the barrier to entry and server smaller local organizations.
+Explore whether a focused, low-friction interface can make food donation easier to start and sustain---especially for independent businesses and smaller community organizations. While existing solutions for food rescue and surplus redistribution exist, PlatePledge aims to lower the barrier to entry and server smaller local organizations.
 
 ## Target Users and Personas
 
-### Persona A --- Independent food business
+### Persona A --- Independent Food Business
 
 **Example:** An owner or manager of a neighborhood bakery, café, or independent grocery store
 
@@ -52,7 +77,7 @@ Explore whether a focused, low-friction interface can make food donation easier 
 
 **Design goal:** Make donating feel nearly as straightforward as recording that surplus exists.
 
-### Persona B --- Small community food organization
+### Persona B --- Small Community Food Organization
 
 **Example:** A volunteer-run neighborhood pantry, church food program, or small community food bank
 
@@ -90,7 +115,7 @@ Based on our conversation, we came up with several focus points for PlatePledge:
 1. Target businesses with food surplus rather than soliciting donations from individuals. Businesses with large food turnover have fresher food that can minimize the "receiving 20 year old soup" issue.
 2. Be the middleman that can vet organizations and nonprofits so for-profits don't have to.
 3. Lower the barrier of entry for businesses. Make donating easier than disposing, and provide strong incentives to do so.
-4. Be nonprofit led. Once the businesses post their surplus, its up to the nonprofit to find and retrieve what they want. PlatePledge can help ease this process for nonprofits by proving smart matching.
+4. Be nonprofit led. Once the businesses post their surplus, its up to the nonprofit to find and retrieve what they want. PlatePledge can help ease this process for nonprofits by providing smart matching.
 
 Furthermore, our conversation led to some ideas on how to make donating easier for businesses. Two ideas included:
 
@@ -100,7 +125,7 @@ Furthermore, our conversation led to some ideas on how to make donating easier f
 ## Product Principles
 
 1.  **Low effort for donors.** A business should be able to create a
-basic donation listing in a very short flow.
+basic donation listing in a short workflow.
 2.  **Useful matches, not just nearby matches.** Food type, quantity,
 timing, storage, transport, and recipient needs all matter.
 3.  **Recognition should be earned.** Badges and impact figures should
@@ -118,7 +143,7 @@ automation, or AI simply because they are possible.
 
 PlatePledge has two main user experiences sharing the same donation data.
 
-### Business experience
+### Business Experience
 
 A business can:
 
@@ -130,7 +155,7 @@ A business can:
 -   View a donation history and impact summary.
 -   Earn recognition for meaningful participation.
 
-### Nonprofit experience
+### Nonprofit Experience
 
 A nonprofit can:
 
@@ -143,7 +168,7 @@ A nonprofit can:
 -   Claim a donation and coordinate collection.
 -   Track upcoming and completed pickups.
 
-### Shared donation lifecycle
+### Shared Donation Lifecycle
 
 A simple prototype lifecycle could be:
 
@@ -157,7 +182,7 @@ A simple prototype lifecycle could be:
 
 Ease is important, but it may not be enough to motivate ongoing participation. PlatePledge should explore a combination of practical value, community recognition, and visible impact.
 
-### Potential reasons a business would participate
+### Business Motivations
 
 -   **Community reputation:** demonstrate a real commitment to the local community.
 -   **Visible recognition:** display earned PlatePledge badges on a business profile or share them externally.
@@ -166,7 +191,7 @@ Ease is important, but it may not be enough to motivate ongoing participation. P
 -   **Operational convenience:** make surplus donation a repeatable process rather than an improvised task.
 -   **Public appreciation:** help customers and community members discover businesses that consistently contribute.
 
-### Example business impact panel
+### Example Business Impact Panel
 
 A business dashboard might show:
 
@@ -180,7 +205,7 @@ A business dashboard might show:
 
 A donation should be useful and feasible for the recipient, not merely geographically close.
 
-### Business listing fields
+### Business Listing Fields
 
 **Required fields:**
 
@@ -198,7 +223,7 @@ A donation should be useful and feasible for the recipient, not merely geographi
 - Preparation or storage notes
 - Reusable listing template.
 
-### Nonprofit profile fields
+### Nonprofit Profile Fields
 
 -   Organization name and description
 -   Service area or pickup radius

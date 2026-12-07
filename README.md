@@ -43,3 +43,18 @@ Languages Used:
 - CSS
 - JavaScript
 - Svelte
+
+### [Project 3: UI for Good](/Project3/)
+
+Pick a unique world problem for which a UI can help solve.
+
+**Evaluation:**
+- Importance of the problem 
+- Potential of the envisioned UI to impact the target problem
+- Quality of the UI in terms of feature selection and design principles
+
+Languages Used: 
+- HTML
+- CSS
+- JavaScript
+- Svelte

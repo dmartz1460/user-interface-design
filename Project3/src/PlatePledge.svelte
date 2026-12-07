@@ -10,7 +10,11 @@
   import BusinessImpact from './lib/BusinessImpact.svelte';
   import PostModal from './lib/PostModal.svelte';
   import DeleteTemplateModal from './lib/DeleteTemplateModal.svelte';
-  import { matchesNeedsProfile } from './lib/mockData.js';
+  import {
+    computeBusinessImpact,
+    matchesNeedsProfile,
+    splitWindowIntoHalfHourSlots
+  } from './lib/mockData.js';
   import {
     addDonation,
     deleteTemplate,
@@ -139,6 +143,8 @@
       id: `business-${Date.now()}-${$donations.length}`,
       status: 'Available',
       title: post.title,
+      quantity: post.quantity,
+      quantityLbs: post.quantityLbs,
       categoryId: post.categoryId,
       categoryLabel: post.categoryLabel,
       storage: post.storage,
@@ -146,10 +152,13 @@
       address: '112 Maple St',
       distance: '1.8 mi',
       pickupDate: post.pickupDate,
+      pickupDateLabel: post.pickupDateLabel,
       pickupTimeSlot: post.pickupTimeSlot,
       windowLabel: post.pickupWindow,
-      slotDayLabel: '',
-      slots: [post.pickupWindow],
+      slotDayLabel: (post.pickupDateLabel || '').toUpperCase(),
+      slots: post.pickupSlots?.length
+        ? post.pickupSlots
+        : splitWindowIntoHalfHourSlots(post.pickupTimeSlot),
       packaging: post.notes || 'Prepared for pickup',
       instructions: post.pickupLocation,
       scheduledSlot: '',
@@ -232,7 +241,8 @@
   }
 
   async function handleCopyBadge() {
-    const embed = '<a href="https://dmartz1460.github.io/user-interface-design/"><strong>PlatePledge Community Contributor</strong> — Maple Street Bakery</a>';
+    const impact = computeBusinessImpact($donations);
+    const embed = `<a href="https://dmartz1460.github.io/user-interface-design/"><strong>PlatePledge ${impact.currentBadge}</strong> — Maple Street Bakery (${impact.totalLbs} lb Donated)</a>`;
     try {
       await navigator.clipboard.writeText(embed);
       showToast('Badge embed copied to clipboard.');
@@ -242,7 +252,8 @@
   }
 
   function handleDownloadBadge() {
-    const badge = `<svg xmlns="http://www.w3.org/2000/svg" width="520" height="300" viewBox="0 0 520 300"><rect width="520" height="300" rx="24" fill="#1B4332"/><circle cx="260" cy="72" r="32" fill="#D97706"/><text x="260" y="83" text-anchor="middle" fill="#fff" font-size="32">★</text><text x="260" y="138" text-anchor="middle" fill="#95D5B2" font-family="Arial,sans-serif" font-size="14" font-weight="700">PLATEPLEDGE PARTNER</text><text x="260" y="180" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="24" font-weight="700">Community Contributor</text><text x="260" y="216" text-anchor="middle" fill="#D8F3DC" font-family="Arial,sans-serif" font-size="17">Maple Street Bakery</text><text x="260" y="254" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="14">185 lb Donated • 12 Gifts</text></svg>`;
+    const impact = computeBusinessImpact($donations);
+    const badge = `<svg xmlns="http://www.w3.org/2000/svg" width="520" height="300" viewBox="0 0 520 300"><rect width="520" height="300" rx="24" fill="#1B4332"/><circle cx="260" cy="72" r="32" fill="#D97706"/><text x="260" y="83" text-anchor="middle" fill="#fff" font-size="32">★</text><text x="260" y="138" text-anchor="middle" fill="#95D5B2" font-family="Arial,sans-serif" font-size="14" font-weight="700">PLATEPLEDGE PARTNER</text><text x="260" y="180" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="24" font-weight="700">${impact.currentBadge}</text><text x="260" y="216" text-anchor="middle" fill="#D8F3DC" font-family="Arial,sans-serif" font-size="17">Maple Street Bakery</text><text x="260" y="254" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="14">${impact.totalLbs} lb Donated • ${impact.completedCount} Gifts</text></svg>`;
     const url = URL.createObjectURL(new Blob([badge], { type: 'image/svg+xml' }));
     const link = document.createElement('a');
     link.href = url;
@@ -259,6 +270,7 @@
   function handleConfirmClaim({ id, scheduledSlot, volunteerNote }) {
     updateDonation(id, {
       status: 'Pickup Scheduled',
+      claimedBy: $profile.orgName,
       scheduledSlot,
       volunteerNote
     });
@@ -272,7 +284,13 @@
   }
 
   function handleCompletePickup(id) {
-    updateDonation(id, { status: 'Completed', completedDate: 'Today' });
+    const existing = $donations.find((item) => item.id === id);
+    updateDonation(id, {
+      status: 'Completed',
+      completedDate: 'Today',
+      completedAt: Date.now(),
+      claimedBy: existing?.claimedBy || $profile.orgName
+    });
     showToast('Pickup completed and added to history.');
   }
 
@@ -366,6 +384,7 @@
         templates={$templates}
         onPost={openPostModal}
         onQuickPost={openPostModal}
+        onCompleteDonation={handleCompletePickup}
         onNavigate={navigateTo}
       />
     {:else if activeScreen === 'business-templates'}
@@ -378,6 +397,7 @@
       />
     {:else if activeScreen === 'business-impact'}
       <BusinessImpact
+        donations={$donations}
         onCopyBadge={handleCopyBadge}
         onDownloadBadge={handleDownloadBadge}
       />
