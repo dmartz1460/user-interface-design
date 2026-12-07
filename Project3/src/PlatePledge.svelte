@@ -4,6 +4,7 @@
   import NonprofitMatched from './lib/NonprofitMatched.svelte';
   import NonprofitPickups from './lib/NonprofitPickups.svelte';
   import NonprofitNeedsProfile from './lib/NonprofitNeedsProfile.svelte';
+  import ConfirmClaimModal from './lib/ConfirmClaimModal.svelte';
   import ClaimModal from './lib/ClaimModal.svelte';
   import BusinessDashboard from './lib/BusinessDashboard.svelte';
   import BusinessTemplates from './lib/BusinessTemplates.svelte';
@@ -42,7 +43,8 @@
   }
 
   function resetTransientUI() {
-    claimTarget = null;
+    reviewClaimTarget = null;
+    scheduleTarget = null;
     postModalOpen = false;
     postModalMode = 'post';
     postTemplate = null;
@@ -66,7 +68,8 @@
   }
 
   let activeScreen = $state(getScreenFromHash());
-  let claimTarget = $state(null);
+  let reviewClaimTarget = $state(null);
+  let scheduleTarget = $state(null);
   let postModalOpen = $state(false);
   let postModalMode = $state('post');
   let postTemplate = $state(null);
@@ -263,18 +266,31 @@
     showToast('Printable badge downloaded.');
   }
 
-  function openClaimModal(donation) {
-    claimTarget = donation;
+  function openReviewClaimModal(donation) {
+    reviewClaimTarget = donation;
   }
 
-  function handleConfirmClaim({ id, scheduledSlot, volunteerNote }) {
+  function handleConfirmReviewClaim(id) {
+    updateDonation(id, {
+      status: 'Claimed',
+      claimedBy: $profile.orgName
+    });
+    reviewClaimTarget = null;
+    showToast('Donation claimed. Schedule a pickup time on Pickups.');
+  }
+
+  function openSchedulePickupModal(donation) {
+    scheduleTarget = donation;
+  }
+
+  function handleConfirmSchedule({ id, scheduledSlot, volunteerNote }) {
     updateDonation(id, {
       status: 'Pickup Scheduled',
       claimedBy: $profile.orgName,
       scheduledSlot,
       volunteerNote
     });
-    claimTarget = null;
+    scheduleTarget = null;
     showToast(`Pickup scheduled for ${scheduledSlot}`);
   }
 
@@ -360,13 +376,13 @@
       <NonprofitMatched
         donations={$donations}
         profile={$profile}
-        onOpenClaim={openClaimModal}
+        onOpenClaim={openReviewClaimModal}
         onNavigate={navigateTo}
       />
     {:else if activeScreen === 'pickups'}
       <NonprofitPickups
         donations={$donations}
-        onSchedulePickup={openClaimModal}
+        onSchedulePickup={openSchedulePickupModal}
         onConfirmCollection={handleConfirmCollection}
         onCompletePickup={handleCompletePickup}
         onNavigate={navigateTo}
@@ -404,12 +420,21 @@
     {/if}
   </main>
 
-  {#if claimTarget}
+  {#if reviewClaimTarget}
+    <ConfirmClaimModal
+      donation={reviewClaimTarget}
+      isMatched={matchesNeedsProfile(reviewClaimTarget, $profile)}
+      onCancel={() => (reviewClaimTarget = null)}
+      onConfirm={handleConfirmReviewClaim}
+    />
+  {/if}
+
+  {#if scheduleTarget}
     <ClaimModal
-      donation={claimTarget}
-      isMatched={matchesNeedsProfile(claimTarget, $profile)}
-      onCancel={() => (claimTarget = null)}
-      onConfirm={handleConfirmClaim}
+      donation={scheduleTarget}
+      isMatched={matchesNeedsProfile(scheduleTarget, $profile)}
+      onCancel={() => (scheduleTarget = null)}
+      onConfirm={handleConfirmSchedule}
     />
   {/if}
 
