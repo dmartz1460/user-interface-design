@@ -40,11 +40,19 @@ jobs:
           npm install
           npm run build
 
+      - name: Build PlatePledge
+        working-directory: Project3
+        run: |
+          npm install
+          npm run build
+
       - name: Assemble Pages site
         run: |
           mkdir -p site/25live
+          mkdir -p site/platepledge
           cp -R Project1/dist/. site/
           cp -R Project2/dist/. site/25live/
+          cp -R Project3/dist/. site/platepledge/
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
@@ -62,3 +70,4 @@ jobs:
         run: |
           echo "- [Smart Bank UI](${{ steps.deployment.outputs.page_url }})" >> "$GITHUB_STEP_SUMMARY"
           echo "- [25Live Redesign](${{ steps.deployment.outputs.page_url }}25live/)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- [PlatePledge](${{ steps.deployment.outputs.page_url }}platepledge/)" >> "$GITHUB_STEP_SUMMARY"

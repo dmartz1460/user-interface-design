@@ -4,16 +4,17 @@
 
 PlatePledge is a lightweight food-redistribution platform intended to make it easier for local food businesses to donate surplus food and for smaller community organizations to receive and distribute it.
 
-- [Hosted Webpage](https://dmartz1460.github.io/user-interface-design//)
+- [Hosted Webpage](https://dmartz1460.github.io/user-interface-design/platepledge/)
 - [Source Code](src/)
 - [Demo]
 
 ## Design
 
-Design documentation can be found in [DESIGN.md](/Project3/docs/DESIGN.md).
+Design documentation can be found in [DESIGN.md](docs/DESIGN.md).
 
 ## Implementation
 
+Implementation documentation can be found in [IMPLEMENTATION.md](docs/IMPLEMENTATION.md)
 
 ## Usage
 

@@ -1,13 +1,13 @@
 <script>
+  import { computeBusinessImpact } from './mockData.js';
+
   let {
+    donations = [],
     onCopyBadge = () => {},
     onDownloadBadge = () => {}
   } = $props();
 
-  const recentDonations = [
-    { title: '15 lbs. Fresh Bakery Bread', partner: 'Chester Christian Pantry' },
-    { title: '10 lbs. Mixed Café Produce', partner: 'Valley Food Share' }
-  ];
+  let impact = $derived(computeBusinessImpact(donations));
 </script>
 
 <section class="impact-page" aria-labelledby="impact-title">
@@ -19,27 +19,29 @@
   <div class="impact-grid">
     <div class="impact-main">
       <div class="kpi-grid">
-        <article class="kpi"><span>DONATIONS</span><strong>12</strong><small>Completed gifts</small></article>
-        <article class="kpi"><span>FOOD RESCUED</span><strong>185 lb</strong><small>Diverted from waste</small></article>
-        <article class="kpi"><span>PARTNERS</span><strong>3</strong><small>Local nonprofits</small></article>
+        <article class="kpi"><span>DONATIONS</span><strong>{impact.completedCount}</strong><small>Completed gifts</small></article>
+        <article class="kpi"><span>FOOD RESCUED</span><strong>{impact.totalLbs} lb</strong><small>Diverted from waste</small></article>
+        <article class="kpi"><span>PARTNERS</span><strong>{impact.partnerCount}</strong><small>Local nonprofits</small></article>
       </div>
 
       <section class="progress-card">
         <div class="card-title-row">
           <h2>Recognition Progress</h2>
-          <strong>12 / 15 to next badge</strong>
+          <strong>{impact.progressSummary}</strong>
         </div>
-        <div class="progress-track"><span></span></div>
+        <div class="progress-track"><span style={`width: ${impact.progressPercent}%`}></span></div>
         <ul>
-          <li class="earned">✓ First Rescue (1+ completed donation)</li>
-          <li class="current">★ Community Contributor (10+ donations) — Current</li>
-          <li>○ Reliable Partner (15+ donations — 3 more to earn)</li>
+          {#each impact.milestones as milestone (milestone.name)}
+            <li class:earned={milestone.isEarned && !milestone.isCurrent} class:current={milestone.isCurrent}>
+              {milestone.text}
+            </li>
+          {/each}
         </ul>
       </section>
 
       <section class="recent-card">
         <h2>Recent Completed Donations</h2>
-        {#each recentDonations as item, index (item.title)}
+        {#each impact.recentDonations as item, index (item.id || item.title)}
           <div class="recent-row" class:has-divider={index > 0}>
             <strong>{item.title}</strong>
             <span>{item.partner}</span>
@@ -52,13 +54,13 @@
     <aside class="badge-card">
       <h2>Shareable Partner Badge</h2>
       <p>Display on your storefront or website.</p>
-      <div class="badge-preview" aria-label="Community Contributor badge preview for Maple Street Bakery">
+      <div class="badge-preview" aria-label={`${impact.currentBadge} badge preview for Maple Street Bakery`}>
         <div class="badge-border">
           <span class="badge-star" aria-hidden="true">★</span>
           <span class="badge-label">PLATEPLEDGE PARTNER</span>
-          <strong>Community Contributor</strong>
+          <strong>{impact.currentBadge}</strong>
           <span class="badge-business">Maple Street Bakery</span>
-          <span class="badge-total">185 lb Donated • 12 Gifts</span>
+          <span class="badge-total">{impact.totalLbs} lb Donated • {impact.completedCount} Gifts</span>
         </div>
       </div>
       <button class="copy-button" type="button" onclick={onCopyBadge}>Copy Website Badge Embed</button>
@@ -89,8 +91,8 @@
   .card-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
   .progress-card h2, .recent-card h2, .badge-card h2 { margin: 0; font-size: 14px; }
   .card-title-row strong { color: #B45309; font-size: 11px; white-space: nowrap; }
-  .progress-track { height: 10px; margin: 13px 0 16px; border-radius: 6px; background: #E7E5E4; }
-  .progress-track span { display: block; width: 80%; height: 100%; border-radius: inherit; background: #D97706; }
+  .progress-track { height: 10px; margin: 13px 0 16px; border-radius: 6px; background: #E7E5E4; overflow: hidden; }
+  .progress-track span { display: block; height: 100%; border-radius: inherit; background: #D97706; transition: width 0.25s ease; }
   .progress-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; color: #78716C; font-size: 11.5px; }
   .progress-card li.earned { color: #1B4332; font-weight: 700; }
   .progress-card li.current { color: #B45309; font-weight: 700; }
