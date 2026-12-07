@@ -56,6 +56,13 @@ export function saveTemplate(template) {
   }));
 }
 
+export function deleteTemplate(id) {
+  data.update(($data) => ({
+    ...$data,
+    templates: $data.templates.filter((template) => template.id !== id)
+  }));
+}
+
 export function resetDemoData() {
   data.set(createInitialData());
 }

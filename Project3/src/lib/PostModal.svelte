@@ -1,9 +1,11 @@
 <script>
   let {
+    mode = 'post',
     template = null,
     templates = [],
     onCancel = () => {},
-    onPublish = () => {}
+    onPublish = () => {},
+    onSaveTemplate = () => {}
   } = $props();
 
   const CATEGORIES = [
@@ -67,7 +69,7 @@
         pickupTimeSlot: TIME_SLOTS[16],
         pickupLocation: '',
         notes: '',
-        saveAsTemplate: true
+        saveAsTemplate: false
       };
     }
 
@@ -81,7 +83,7 @@
       pickupTimeSlot: TIME_SLOTS.includes(pickupTimeSlot) ? pickupTimeSlot : TIME_SLOTS[16],
       pickupLocation: source?.pickupLocation || '',
       notes: source?.notes || '',
-      saveAsTemplate: true
+      saveAsTemplate: false
     };
   }
 
@@ -92,8 +94,8 @@
 
   $effect(() => {
     draft = makeDraft(template);
-    selectedTemplateId = template?.id || null;
-    templateName = template?.name || '';
+    selectedTemplateId = mode === 'post' ? template?.id || null : null;
+    templateName = mode === 'edit-template' ? template?.name || '' : '';
     validationError = '';
   });
 
@@ -115,25 +117,49 @@
     const quantity = draft.quantity.trim();
     const pickupWindow = `${formatPickupDate(draft.pickupDate)}, ${draft.pickupTimeSlot}`;
     const pickupLocation = draft.pickupLocation.trim();
+    const trimmedTemplateName = templateName.trim();
 
-    if (!draft.categoryId || !title || !quantity || !draft.pickupDate || !draft.pickupTimeSlot || !pickupLocation) {
-      validationError = 'Complete all required fields before publishing.';
+    if (
+      !draft.categoryId ||
+      !title ||
+      !quantity ||
+      !draft.pickupDate ||
+      !draft.pickupTimeSlot ||
+      !pickupLocation ||
+      (mode !== 'post' && !trimmedTemplateName)
+    ) {
+      validationError = 'Complete all required fields.';
+      return;
+    }
+
+    const formData = {
+      categoryId: draft.categoryId,
+      categoryLabel,
+      description: title,
+      quantity,
+      storage: draft.storage,
+      pickupDate: draft.pickupDate,
+      pickupTimeSlot: draft.pickupTimeSlot,
+      pickupWindow,
+      pickupLocation,
+      notes: draft.notes.trim()
+    };
+
+    if (mode === 'create-template' || mode === 'edit-template') {
+      onSaveTemplate({
+        ...formData,
+        name: trimmedTemplateName,
+        templateId: template?.id || null
+      });
       return;
     }
 
     onPublish({
       ...draft,
+      ...formData,
       title: `${quantity}. ${title}`,
-      description: title,
-      quantity,
-      categoryLabel,
-      pickupDate: draft.pickupDate,
-      pickupTimeSlot: draft.pickupTimeSlot,
-      pickupWindow,
-      pickupLocation,
-      notes: draft.notes.trim(),
       templateId: selectedTemplateId,
-      templateName
+      templateName: trimmedTemplateName
     });
   }
 
@@ -159,24 +185,43 @@
 <div class="modal-backdrop" role="presentation" onclick={handleBackdropClick}>
   <div class="post-modal" role="dialog" aria-modal="true" aria-labelledby="post-modal-title">
     <header class="modal-header">
-      <h2 id="post-modal-title">Post Surplus Food</h2>
+      <h2 id="post-modal-title">
+        {mode === 'post'
+          ? 'Post Surplus Food'
+          : mode === 'edit-template'
+            ? 'Edit Listing Template'
+            : 'New Listing Template'}
+      </h2>
       <div class="modal-close">
         <button type="button" aria-label="Close post dialog" onclick={onCancel}>✕</button>
       </div>
     </header>
 
     <form class="modal-content" onsubmit={handleSubmit}>
-      <fieldset class="template-options">
-        <legend>AUTO-FILL FROM TEMPLATE</legend>
-        <div>
-          <button type="button" class:chosen={selectedTemplateId === 'template-bread'} aria-pressed={selectedTemplateId === 'template-bread'} onclick={() => chooseTemplate('template-bread')}>
-            End-of-Day Bread
-          </button>
-          <button type="button" class:chosen={selectedTemplateId === 'template-produce'} aria-pressed={selectedTemplateId === 'template-produce'} onclick={() => chooseTemplate('template-produce')}>
-            5 lb Produce Box
-          </button>
-        </div>
-      </fieldset>
+      {#if mode === 'post' && templates.length > 0}
+        <fieldset class="template-options">
+          <legend>AUTO-FILL FROM TEMPLATE</legend>
+          <div>
+            {#each templates as savedTemplate (savedTemplate.id)}
+              <button
+                type="button"
+                class:chosen={selectedTemplateId === savedTemplate.id}
+                aria-pressed={selectedTemplateId === savedTemplate.id}
+                onclick={() => chooseTemplate(savedTemplate.id)}
+              >
+                {savedTemplate.name}
+              </button>
+            {/each}
+          </div>
+        </fieldset>
+      {/if}
+
+      {#if mode !== 'post'}
+        <label>
+          <span>TEMPLATE NAME <em>*</em></span>
+          <input bind:value={templateName} required maxlength="60" placeholder="e.g. End-of-Day Bread" />
+        </label>
+      {/if}
 
       <fieldset class="category-options">
         <legend>FOOD / PRODUCE MATCH TAG <span>*</span></legend>
@@ -245,10 +290,12 @@
         <input bind:value={draft.notes} maxlength="140" placeholder="2 stackable crates • Washed and ready for distribution" />
       </label>
 
-      <label class="save-template">
-        <input type="checkbox" bind:checked={draft.saveAsTemplate} />
-        <span>Save as reusable template for future donations</span>
-      </label>
+      {#if mode === 'post' && !selectedTemplateId}
+        <label class="save-template">
+          <input type="checkbox" bind:checked={draft.saveAsTemplate} />
+          <span>Also save as a reusable template</span>
+        </label>
+      {/if}
 
       {#if validationError}
         <p class="validation-error" role="alert">{validationError}</p>
@@ -256,7 +303,9 @@
 
       <footer class="modal-actions">
         <button class="cancel-button" type="button" onclick={onCancel}>Cancel</button>
-        <button class="publish-button" type="submit">Publish Surplus Listing</button>
+        <button class="publish-button" type="submit">
+          {mode === 'post' ? 'Publish Surplus Listing' : 'Save Template'}
+        </button>
       </footer>
     </form>
   </div>

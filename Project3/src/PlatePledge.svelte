@@ -9,9 +9,11 @@
   import BusinessTemplates from './lib/BusinessTemplates.svelte';
   import BusinessImpact from './lib/BusinessImpact.svelte';
   import PostModal from './lib/PostModal.svelte';
+  import DeleteTemplateModal from './lib/DeleteTemplateModal.svelte';
   import { matchesNeedsProfile } from './lib/mockData.js';
   import {
     addDonation,
+    deleteTemplate,
     donations,
     profile,
     saveTemplate,
@@ -38,7 +40,9 @@
   function resetTransientUI() {
     claimTarget = null;
     postModalOpen = false;
+    postModalMode = 'post';
     postTemplate = null;
+    deleteTarget = null;
   }
 
   function syncScreenFromHash() {
@@ -60,7 +64,9 @@
   let activeScreen = $state(getScreenFromHash());
   let claimTarget = $state(null);
   let postModalOpen = $state(false);
+  let postModalMode = $state('post');
   let postTemplate = $state(null);
+  let deleteTarget = $state(null);
   let toastMessage = $state('');
   let toastTimer;
 
@@ -111,6 +117,13 @@
 
   function openPostModal(template = null) {
     postTemplate = template;
+    postModalMode = 'post';
+    postModalOpen = true;
+  }
+
+  function openTemplateModal(mode, template = null) {
+    postTemplate = template;
+    postModalMode = mode;
     postModalOpen = true;
   }
 
@@ -146,9 +159,14 @@
 
     addDonation(newDonation);
 
-    if (post.saveAsTemplate) {
+    if (post.templateId) {
+      const usedTemplate = $templates.find((template) => template.id === post.templateId);
+      if (usedTemplate) {
+        saveTemplate({ ...usedTemplate, uses: usedTemplate.uses + 1 });
+      }
+    } else if (post.saveAsTemplate) {
       const savedTemplate = {
-        id: post.templateId || `template-${Date.now()}-${$templates.length}`,
+        id: `template-${Date.now()}-${$templates.length}`,
         categoryId: post.categoryId,
         categoryLabel: post.categoryLabel,
         name: post.templateName || post.description,
@@ -160,9 +178,7 @@
         pickupTimeSlot: post.pickupTimeSlot,
         pickupLocation: post.pickupLocation,
         notes: post.notes,
-        uses: post.templateId
-          ? ($templates.find((template) => template.id === post.templateId)?.uses || 0) + 1
-          : 1
+        uses: 1
       };
 
       saveTemplate(savedTemplate);
@@ -171,6 +187,48 @@
     postModalOpen = false;
     postTemplate = null;
     showToast('Surplus listing published.');
+  }
+
+  function handleSaveTemplate(templateDraft) {
+    const existingTemplate = templateDraft.templateId
+      ? $templates.find((template) => template.id === templateDraft.templateId)
+      : null;
+
+    if (templateDraft.templateId && !existingTemplate) {
+      showToast('Could not find that template. Please reopen the template editor.');
+      return;
+    }
+
+    saveTemplate({
+      id: existingTemplate?.id || `template-${Date.now()}-${$templates.length}`,
+      categoryId: templateDraft.categoryId,
+      categoryLabel: templateDraft.categoryLabel,
+      name: templateDraft.name,
+      description: templateDraft.description,
+      quantity: templateDraft.quantity,
+      storage: templateDraft.storage,
+      pickupWindow: templateDraft.pickupWindow,
+      pickupDayOffset: getDaysFromToday(templateDraft.pickupDate),
+      pickupTimeSlot: templateDraft.pickupTimeSlot,
+      pickupLocation: templateDraft.pickupLocation,
+      notes: templateDraft.notes,
+      uses: existingTemplate?.uses || 0
+    });
+
+    postModalOpen = false;
+    postTemplate = null;
+    postModalMode = 'post';
+    showToast(existingTemplate ? 'Template updated.' : 'Template created.');
+  }
+
+  function handleDeleteTemplate(template) {
+    deleteTarget = template;
+  }
+
+  function confirmDeleteTemplate() {
+    deleteTemplate(deleteTarget.id);
+    deleteTarget = null;
+    showToast('Template deleted.');
   }
 
   async function handleCopyBadge() {
@@ -313,9 +371,10 @@
     {:else if activeScreen === 'business-templates'}
       <BusinessTemplates
         templates={$templates}
-        onNewTemplate={() => openPostModal()}
+        onNewTemplate={() => openTemplateModal('create-template')}
         onPostTemplate={openPostModal}
-        onEditTemplate={openPostModal}
+        onEditTemplate={(template) => openTemplateModal('edit-template', template)}
+        onDeleteTemplate={handleDeleteTemplate}
       />
     {:else if activeScreen === 'business-impact'}
       <BusinessImpact
@@ -336,13 +395,24 @@
 
   {#if postModalOpen}
     <PostModal
+      mode={postModalMode}
       template={postTemplate}
       templates={$templates}
       onCancel={() => {
         postModalOpen = false;
         postTemplate = null;
+        postModalMode = 'post';
       }}
       onPublish={handleBusinessPost}
+      onSaveTemplate={handleSaveTemplate}
+    />
+  {/if}
+
+  {#if deleteTarget}
+    <DeleteTemplateModal
+      template={deleteTarget}
+      onCancel={() => (deleteTarget = null)}
+      onConfirm={confirmDeleteTemplate}
     />
   {/if}
 
