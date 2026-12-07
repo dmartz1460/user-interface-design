@@ -6,7 +6,12 @@
 - [Svelte Architecture](#svelte-architecture)
 - [Prototype Navigation and Role Selection](#prototype-navigation-and-role-selection)
 - [Business Implementation](#business-implementation)
+    - [Business Dashboard](#business-dashboard)
+    - [Templates](#templates)
+    - [Community Impact](#community-impact)
+    - [Donation Posting](#donation-posting)
 - [Non-Profit Implementation](#non-profit-implementation)
+- [Donation Tracking](#donation-tracking)
 - [Future Work](#future-work)
 
 ## Overview
@@ -37,17 +42,23 @@ To enter the role of a business organization who wants to post surplus food dona
 - **Templates**: create new templates and quickly repost recurring surplus food items
 - **Impact & Badges**: community impact information with concrete donation metrics
 
+### Business Dashboard
+
 At first glance, the dashboard displays a list of active donations and their current statuses, Community Impact summary, and buttons to create a new donation listing or repost a previous listing. 
 
 <p align="center">
     <img src="screenshots/business_dashboard.png" width="850px"></img>
 </p>
 
+### Templates
+
 The goal of `Templates` for the business role is to allow businesses to quickly repost recurring surplus food items. As a result, donation posting effort is reduced. A business user has the option to quickly post a listing from this screen, create a template, edit a template, or delete a template. If the user needs to modify any of the template information before posting such as pickup time or quantity, the user may do so without modifying the template. Businesses can also track template usage which may also provide insight to a business' surplus profile.
 
 <p align="center">
     <img src="screenshots/business_templates.png" width="850px"></img>
 </p>
+
+### Community Impact
 
 The `Impact & Badges` tab is designed to provide concrete donation metrics and a community impact profile to incentivize donation participation. 
 
@@ -57,7 +68,21 @@ Businesses may market their `Community Impact and Recognition` profile to consum
     <img src="screenshots/business_impact.png" width="850px"></img>
 </p>
 
-Posting a new donation listing is as simple as clicking on the `Post Surplus Food` button at the top of the dashboard screen. 
+### Donation Posting
+
+Posting a new donation listing is as simple as clicking on the `Post Surplus Food` button at the top of the dashboard screen. Users can select the following options for the listing:
+- **Auto-fill from Template:** option to auto-fill listing with a saved template
+- **Food / Produce Match Tag:** tag used to match nonprofit needs with a donation listing
+- **Item Description:** short description of included items
+- **Quantity:** item quantity in lbs, selectable via increment/decrement arrows or typable
+- **Pickup Date:** day of pickup
+- **Pickup Timeslot:** 2-hr pickup window
+- **Handling / Storage:** recommended handling and storage flags set by the business
+- **Pickup Location:** location set by the business to indicate where the nonprofit should pickup the items
+- **Optional Notes:** additional information regarding the listing
+- **Save as Template Option:** checkbox to save posting as a template
+
+Users also have the option to either cancel or publish the final listing.
 
 <p align="center">
     <img src="screenshots/component_post.png" width="450px"></img>
@@ -92,6 +117,18 @@ The `Needs Profile` tab lets a nonprofit describe the food its pantry can use by
 </p>
 
 
+
+## Donation Tracking
+
+To alleviate communication overhead between the business and nonprofit associated with a donation, a five-step donation process tracks each donation from the time it is listed to the final acknowledgement of completion from either the business or nonprofit. These steps are the following:
+
+| Step | Completion Metric |
+| ---- | ----------------- |
+| Available | Business publishes a listing |
+| Claimed | Nonprofit clicks `Review & Claim` and confirms claim |
+| Pickup Scheduled | Nonprofit clicks `Schedule Pickup Time` and confirms time |
+| Collected | Nonprofit clicks `Confirm Collection` |
+| Completed | Business clicks `Close out Donation` or Nonprofit clicks `Mark Completed` |
 
 ## Future Work
 
