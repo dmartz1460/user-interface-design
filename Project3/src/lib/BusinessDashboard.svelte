@@ -34,7 +34,7 @@
       return 'Step 4 of 5: Awaiting final closeout into impact totals';
     }
     if (donation.status === 'Claimed') {
-      return 'Step 2 of 5: A nonprofit has claimed this donation';
+      return `Step 2 of 5: Claimed by ${donation.claimedBy || 'a nonprofit'} — awaiting pickup time selection`;
     }
     return `Step 1 of 5: Matched to local nonprofits seeking ${donation.categoryLabel}`;
   }
@@ -82,6 +82,8 @@
             <p class="donation-meta">
               {#if donation.status === 'Pickup Scheduled' && donation.scheduledSlot}
                 Claimed by {donation.claimedBy || 'Chester Christian Pantry'} • {donation.scheduledSlot} • {donation.storage}
+              {:else if donation.status === 'Claimed'}
+                Claimed by {donation.claimedBy || 'Chester Christian Pantry'} • {donation.windowLabel} • {donation.storage}
               {:else if donation.status === 'Collected'}
                 Collected by {donation.claimedBy || 'Hope Community Shelter'} • {donation.scheduledSlot || donation.windowLabel} • {donation.storage}
               {:else}
@@ -247,7 +249,8 @@
   }
 
   .status-available { background: #D8F3DC; color: #1B4332; }
-  .status-claimed, .status-pickup-scheduled { background: #FEF3C7; color: #92400E; }
+  .status-claimed { background: #DBEAFE; color: #1D4ED8; }
+  .status-pickup-scheduled { background: #FEF3C7; color: #92400E; }
   .status-collected { background: #E0E7FF; color: #4338CA; }
 
   .donation-meta {
