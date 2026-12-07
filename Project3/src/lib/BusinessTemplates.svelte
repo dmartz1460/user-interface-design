@@ -3,7 +3,8 @@
     templates = [],
     onNewTemplate = () => {},
     onPostTemplate = () => {},
-    onEditTemplate = () => {}
+    onEditTemplate = () => {},
+    onDeleteTemplate = () => {}
   } = $props();
 </script>
 
@@ -16,31 +17,45 @@
     <button class="new-template" type="button" onclick={onNewTemplate}>+ New Template</button>
   </header>
 
-  <div class="template-grid">
-    {#each templates as template, index (template.id)}
-      <article class="template-card">
-        <div class={`card-accent accent-${index % 3}`}></div>
-        <div class="template-topline">
-          <span class="category-pill" class:prepared={template.categoryLabel === 'Prepared Food'}>
-            {template.categoryLabel === 'Bread' ? 'Bakery / Bread' : template.categoryLabel}
-          </span>
-          <span class="use-count">Used {template.uses}x</span>
-        </div>
-        <h2>{template.name}</h2>
-        <p class="description">{template.description}</p>
-        <div class="divider"></div>
-        <dl>
-          <div><dt>Qty:</dt><dd>{template.quantity} (default)</dd></div>
-          <div><dt>Handling:</dt><dd>{template.storage}</dd></div>
-          <div><dt>Pickup:</dt><dd>{template.pickupWindow} • {template.pickupLocation}</dd></div>
-        </dl>
-        <div class="card-actions">
-          <button class="post-now" type="button" onclick={() => onPostTemplate(template)}>Post Now →</button>
-          <button class="edit-template" type="button" onclick={() => onEditTemplate(template)}>Edit</button>
-        </div>
-      </article>
-    {/each}
-  </div>
+  {#if templates.length === 0}
+    <div class="empty-templates">
+      <p>No reusable templates yet. Use “New Template” to create one.</p>
+    </div>
+  {:else}
+    <div class="template-grid">
+      {#each templates as template, index (template.id)}
+        <article class="template-card">
+          <div class={`card-accent accent-${index % 3}`}></div>
+          <div class="template-topline">
+            <span class="category-pill" class:prepared={template.categoryLabel === 'Prepared Food'}>
+              {template.categoryLabel === 'Bread' ? 'Bakery / Bread' : template.categoryLabel}
+            </span>
+            <span class="use-count">Used {template.uses}x</span>
+          </div>
+          <h2>{template.name}</h2>
+          <p class="description">{template.description}</p>
+          <div class="divider"></div>
+          <dl>
+            <div><dt>Qty:</dt><dd>{template.quantity} (default)</dd></div>
+            <div><dt>Handling:</dt><dd>{template.storage}</dd></div>
+            <div><dt>Pickup:</dt><dd>{template.pickupWindow} • {template.pickupLocation}</dd></div>
+          </dl>
+          <div class="card-actions">
+            <button class="post-now" type="button" onclick={() => onPostTemplate(template)}>Post Now →</button>
+            <button class="edit-template" type="button" onclick={() => onEditTemplate(template)}>Edit</button>
+            <button
+              class="delete-template"
+              type="button"
+              aria-label={`Delete ${template.name}`}
+              onclick={() => onDeleteTemplate(template)}
+            >
+              Delete
+            </button>
+          </div>
+        </article>
+      {/each}
+    </div>
+  {/if}
 
   <aside class="tip-card">
     <span class="tip-icon" aria-hidden="true">✓</span>
@@ -96,6 +111,15 @@
     align-items: start;
   }
 
+  .empty-templates {
+    padding: 28px;
+    border: 1px dashed #D6D3D1;
+    border-radius: 14px;
+    background: #FFFFFF;
+    text-align: center;
+  }
+  .empty-templates p { margin: 0 0 14px; color: #57534E; font-size: 14px; }
+
   .template-card {
     position: relative;
     overflow: hidden;
@@ -135,7 +159,7 @@
 
   .card-actions {
     display: grid;
-    grid-template-columns: 1fr 60px;
+    grid-template-columns: minmax(0, 1fr) 60px 68px;
     gap: 8px;
     margin-top: 14px;
   }
@@ -146,6 +170,14 @@
     background: #FAF8F5;
     color: #44403C;
     font-size: 14px;
+    font-weight: 700;
+  }
+  .delete-template {
+    border: 1px solid #FECACA;
+    border-radius: 8px;
+    background: #FEF2F2;
+    color: #B91C1C;
+    font-size: 13px;
     font-weight: 700;
   }
 

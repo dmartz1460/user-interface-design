@@ -1,4 +1,5 @@
 <script>
+  import { onMount } from 'svelte';
   import Home from './lib/Home.svelte';
   import NonprofitMatched from './lib/NonprofitMatched.svelte';
   import NonprofitPickups from './lib/NonprofitPickups.svelte';
@@ -8,22 +9,73 @@
   import BusinessTemplates from './lib/BusinessTemplates.svelte';
   import BusinessImpact from './lib/BusinessImpact.svelte';
   import PostModal from './lib/PostModal.svelte';
+  import DeleteTemplateModal from './lib/DeleteTemplateModal.svelte';
+  import { matchesNeedsProfile } from './lib/mockData.js';
   import {
-    BUSINESS_TEMPLATES,
-    cloneInitialDonations,
-    cloneInitialProfile,
-    matchesNeedsProfile
-  } from './lib/mockData.js';
+    addDonation,
+    deleteTemplate,
+    donations,
+    profile,
+    saveTemplate,
+    templates,
+    updateDonation,
+    updateProfile
+  } from './lib/backend.js';
 
-  let activeScreen = $state('home');
-  let donations = $state(cloneInitialDonations());
-  let profile = $state(cloneInitialProfile());
-  let templates = $state(BUSINESS_TEMPLATES.map((template) => ({ ...template })));
+  const SCREEN_ROUTES = {
+    home: '/',
+    matched: '/nonprofit/matched',
+    pickups: '/nonprofit/pickups',
+    needs: '/nonprofit/needs',
+    'business-dashboard': '/business/dashboard',
+    'business-templates': '/business/templates',
+    'business-impact': '/business/impact'
+  };
+
+  function getScreenFromHash() {
+    const route = window.location.hash.slice(1) || SCREEN_ROUTES.home;
+    return Object.entries(SCREEN_ROUTES).find(([, path]) => path === route)?.[0] || 'home';
+  }
+
+  function resetTransientUI() {
+    claimTarget = null;
+    postModalOpen = false;
+    postModalMode = 'post';
+    postTemplate = null;
+    deleteTarget = null;
+  }
+
+  function syncScreenFromHash() {
+    const screen = getScreenFromHash();
+    const route = SCREEN_ROUTES[screen];
+
+    if (window.location.hash.slice(1) !== route) {
+      window.history.replaceState(
+        null,
+        '',
+        `${window.location.pathname}${window.location.search}#${route}`
+      );
+    }
+
+    activeScreen = screen;
+    resetTransientUI();
+  }
+
+  let activeScreen = $state(getScreenFromHash());
   let claimTarget = $state(null);
   let postModalOpen = $state(false);
+  let postModalMode = $state('post');
   let postTemplate = $state(null);
+  let deleteTarget = $state(null);
   let toastMessage = $state('');
   let toastTimer;
+
+  onMount(() => {
+    syncScreenFromHash();
+    window.addEventListener('hashchange', syncScreenFromHash);
+
+    return () => window.removeEventListener('hashchange', syncScreenFromHash);
+  });
 
   const BUSINESS_TABS = [
     { id: 'business-dashboard', label: 'Dashboard' },
@@ -46,10 +98,17 @@
   }
 
   function navigateTo(screen) {
+    const route = SCREEN_ROUTES[screen];
+    if (!route) {
+      throw new Error(`Unknown screen: ${screen}`);
+    }
+
     activeScreen = screen;
-    claimTarget = null;
-    postModalOpen = false;
-    postTemplate = null;
+    resetTransientUI();
+
+    if (window.location.hash !== `#${route}`) {
+      window.location.hash = route;
+    }
   }
 
   let isBusinessScreen = $derived(
@@ -58,6 +117,13 @@
 
   function openPostModal(template = null) {
     postTemplate = template;
+    postModalMode = 'post';
+    postModalOpen = true;
+  }
+
+  function openTemplateModal(mode, template = null) {
+    postTemplate = template;
+    postModalMode = mode;
     postModalOpen = true;
   }
 
@@ -70,7 +136,7 @@
 
   function handleBusinessPost(post) {
     const newDonation = {
-      id: `business-${Date.now()}-${donations.length}`,
+      id: `business-${Date.now()}-${$donations.length}`,
       status: 'Available',
       title: post.title,
       categoryId: post.categoryId,
@@ -91,11 +157,16 @@
       completedDate: ''
     };
 
-    donations = [newDonation, ...donations];
+    addDonation(newDonation);
 
-    if (post.saveAsTemplate) {
+    if (post.templateId) {
+      const usedTemplate = $templates.find((template) => template.id === post.templateId);
+      if (usedTemplate) {
+        saveTemplate({ ...usedTemplate, uses: usedTemplate.uses + 1 });
+      }
+    } else if (post.saveAsTemplate) {
       const savedTemplate = {
-        id: post.templateId || `template-${Date.now()}-${templates.length}`,
+        id: `template-${Date.now()}-${$templates.length}`,
         categoryId: post.categoryId,
         categoryLabel: post.categoryLabel,
         name: post.templateName || post.description,
@@ -107,21 +178,57 @@
         pickupTimeSlot: post.pickupTimeSlot,
         pickupLocation: post.pickupLocation,
         notes: post.notes,
-        uses: post.templateId
-          ? (templates.find((template) => template.id === post.templateId)?.uses || 0) + 1
-          : 1
+        uses: 1
       };
 
-      templates = post.templateId
-        ? templates.map((template) =>
-            template.id === post.templateId ? savedTemplate : template
-          )
-        : [...templates, savedTemplate];
+      saveTemplate(savedTemplate);
     }
 
     postModalOpen = false;
     postTemplate = null;
     showToast('Surplus listing published.');
+  }
+
+  function handleSaveTemplate(templateDraft) {
+    const existingTemplate = templateDraft.templateId
+      ? $templates.find((template) => template.id === templateDraft.templateId)
+      : null;
+
+    if (templateDraft.templateId && !existingTemplate) {
+      showToast('Could not find that template. Please reopen the template editor.');
+      return;
+    }
+
+    saveTemplate({
+      id: existingTemplate?.id || `template-${Date.now()}-${$templates.length}`,
+      categoryId: templateDraft.categoryId,
+      categoryLabel: templateDraft.categoryLabel,
+      name: templateDraft.name,
+      description: templateDraft.description,
+      quantity: templateDraft.quantity,
+      storage: templateDraft.storage,
+      pickupWindow: templateDraft.pickupWindow,
+      pickupDayOffset: getDaysFromToday(templateDraft.pickupDate),
+      pickupTimeSlot: templateDraft.pickupTimeSlot,
+      pickupLocation: templateDraft.pickupLocation,
+      notes: templateDraft.notes,
+      uses: existingTemplate?.uses || 0
+    });
+
+    postModalOpen = false;
+    postTemplate = null;
+    postModalMode = 'post';
+    showToast(existingTemplate ? 'Template updated.' : 'Template created.');
+  }
+
+  function handleDeleteTemplate(template) {
+    deleteTarget = template;
+  }
+
+  function confirmDeleteTemplate() {
+    deleteTemplate(deleteTarget.id);
+    deleteTarget = null;
+    showToast('Template deleted.');
   }
 
   async function handleCopyBadge() {
@@ -150,47 +257,27 @@
   }
 
   function handleConfirmClaim({ id, scheduledSlot, volunteerNote }) {
-    donations = donations.map((item) =>
-      item.id === id
-        ? {
-            ...item,
-            status: 'Pickup Scheduled',
-            scheduledSlot,
-            volunteerNote
-          }
-        : item
-    );
+    updateDonation(id, {
+      status: 'Pickup Scheduled',
+      scheduledSlot,
+      volunteerNote
+    });
     claimTarget = null;
     showToast(`Pickup scheduled for ${scheduledSlot}`);
   }
 
   function handleConfirmCollection(id) {
-    donations = donations.map((item) =>
-      item.id === id
-        ? {
-            ...item,
-            status: 'Collected'
-          }
-        : item
-    );
+    updateDonation(id, { status: 'Collected' });
     showToast('Collection confirmed.');
   }
 
   function handleCompletePickup(id) {
-    donations = donations.map((item) =>
-      item.id === id
-        ? {
-            ...item,
-            status: 'Completed',
-            completedDate: 'Today'
-          }
-        : item
-    );
+    updateDonation(id, { status: 'Completed', completedDate: 'Today' });
     showToast('Pickup completed and added to history.');
   }
 
   function handleSaveProfile(updatedProfile) {
-    profile = updatedProfile;
+    updateProfile(updatedProfile);
     showToast('Needs profile updated.');
   }
 </script>
@@ -231,7 +318,7 @@
         </div>
 
         <div class="navbar-right">
-          <span class="org-pill">{isBusinessScreen ? 'Maple Street Bakery' : profile.orgName}</span>
+          <span class="org-pill">{isBusinessScreen ? 'Maple Street Bakery' : $profile.orgName}</span>
           <button
             type="button"
             class="logout-btn"
@@ -247,20 +334,20 @@
   <main class="main-content">
     {#if activeScreen === 'home'}
       <Home
-        orgName={profile.orgName}
+        orgName={$profile.orgName}
         onEnterNonprofit={() => navigateTo('matched')}
         onEnterBusiness={() => navigateTo('business-dashboard')}
       />
     {:else if activeScreen === 'matched'}
       <NonprofitMatched
-        {donations}
-        {profile}
+        donations={$donations}
+        profile={$profile}
         onOpenClaim={openClaimModal}
         onNavigate={navigateTo}
       />
     {:else if activeScreen === 'pickups'}
       <NonprofitPickups
-        {donations}
+        donations={$donations}
         onSchedulePickup={openClaimModal}
         onConfirmCollection={handleConfirmCollection}
         onCompletePickup={handleCompletePickup}
@@ -268,25 +355,26 @@
       />
     {:else if activeScreen === 'needs'}
       <NonprofitNeedsProfile
-        {profile}
-        {donations}
+        profile={$profile}
+        donations={$donations}
         onSaveProfile={handleSaveProfile}
         onViewMatched={() => navigateTo('matched')}
       />
     {:else if activeScreen === 'business-dashboard'}
       <BusinessDashboard
-        {donations}
-        {templates}
+        donations={$donations}
+        templates={$templates}
         onPost={openPostModal}
         onQuickPost={openPostModal}
         onNavigate={navigateTo}
       />
     {:else if activeScreen === 'business-templates'}
       <BusinessTemplates
-        {templates}
-        onNewTemplate={() => openPostModal()}
+        templates={$templates}
+        onNewTemplate={() => openTemplateModal('create-template')}
         onPostTemplate={openPostModal}
-        onEditTemplate={openPostModal}
+        onEditTemplate={(template) => openTemplateModal('edit-template', template)}
+        onDeleteTemplate={handleDeleteTemplate}
       />
     {:else if activeScreen === 'business-impact'}
       <BusinessImpact
@@ -299,7 +387,7 @@
   {#if claimTarget}
     <ClaimModal
       donation={claimTarget}
-      isMatched={matchesNeedsProfile(claimTarget, profile)}
+      isMatched={matchesNeedsProfile(claimTarget, $profile)}
       onCancel={() => (claimTarget = null)}
       onConfirm={handleConfirmClaim}
     />
@@ -307,13 +395,24 @@
 
   {#if postModalOpen}
     <PostModal
+      mode={postModalMode}
       template={postTemplate}
-      {templates}
+      templates={$templates}
       onCancel={() => {
         postModalOpen = false;
         postTemplate = null;
+        postModalMode = 'post';
       }}
       onPublish={handleBusinessPost}
+      onSaveTemplate={handleSaveTemplate}
+    />
+  {/if}
+
+  {#if deleteTarget}
+    <DeleteTemplateModal
+      template={deleteTarget}
+      onCancel={() => (deleteTarget = null)}
+      onConfirm={confirmDeleteTemplate}
     />
   {/if}
 
