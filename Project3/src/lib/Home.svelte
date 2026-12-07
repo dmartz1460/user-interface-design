@@ -212,7 +212,7 @@
 
   .hero p {
     margin: 0 auto;
-    max-width: 600px;
+    max-width: 700px;
     font-size: 14.5px;
     color: #57534E;
     line-height: 1.5;
