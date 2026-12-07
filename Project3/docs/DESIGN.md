@@ -1,6 +1,8 @@
-# PlatePledge Design
+# Design
 
 > *Good food deserves a destination.*
+
+## Table of Contents
 
 - [Overview](#overview)
 - [Problem Framing](#problem-framing)
