@@ -103,5 +103,8 @@ To alleviate communication overhead between the business and nonprofit associate
 
 ## Future Work
 
-## Role of AI
+The primary features that do not yet exist in the first iteration of the PlatePledge prototype are a login screen and an account creation feature. The final prototype would allow the login page to automatically distinguish between a business or a nonprofit account using the profile's role flag. This role flag would be set when a user creates either a business or nonprofit account. In addition to the role flag, a user would have the ability to fill various profile parameters such as the following:
+- Name of nonprofit or business
+- Location of the nonprofit or business (used to distance filtering purposes)
+- Initial Needs Profile for a nonprofit
 

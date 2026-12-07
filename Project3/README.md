@@ -20,6 +20,9 @@ Implementation documentation can be found in [IMPLEMENTATION.md](docs/IMPLEMENTA
 
 The instructions for testing the features of the UI and its deployment are outlined in [USAGE.md](docs/USAGE.md).
 
+## Role of AI
+
+
 ## Group Members
 
 The following parties were involved:
