@@ -90,6 +90,9 @@
                 {donation.categoryLabel} • {donation.storage} • {donation.windowLabel}
               {/if}
             </p>
+            {#if donation.volunteerNote}
+              <p class="volunteer-note">Volunteer pickup note: {donation.volunteerNote}</p>
+            {/if}
             <div class="lifecycle" aria-label={`Step ${step} of 5`}>
               {#each [1, 2, 3, 4, 5] as stage}
                 <span class:complete={stage < step} class:current={stage === step}></span>
@@ -257,6 +260,17 @@
     margin: 8px 0 12px;
     color: #57534E;
     font-size: 11px;
+  }
+
+  .volunteer-note {
+    margin: -4px 0 10px;
+    padding: 7px 10px;
+    border-left: 3px solid #D97706;
+    border-radius: 4px;
+    background: #FFFBEB;
+    color: #78350F;
+    font-size: 11px;
+    line-height: 1.4;
   }
 
   .lifecycle {

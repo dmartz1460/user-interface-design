@@ -109,10 +109,6 @@
                 {pickup.instructions || pickup.categoryLabel}
               </p>
 
-              {#if pickup.volunteerNote}
-                <p class="volunteer-note">Volunteer note: {pickup.volunteerNote}</p>
-              {/if}
-
               <div class="progress-bar" aria-label={`Step ${meta.step} of 5`}>
                 {#each LIFECYCLE_STEPS as stepNum}
                   <span
@@ -316,13 +312,6 @@
     margin: 0 0 6px;
     font-size: 12.5px;
     color: #57534E;
-  }
-
-  .volunteer-note {
-    margin: 0 0 10px;
-    font-size: 11.5px;
-    color: #78350F;
-    font-weight: 600;
   }
 
   .progress-bar {

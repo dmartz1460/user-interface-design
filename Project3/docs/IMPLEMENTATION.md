@@ -46,6 +46,8 @@ To enter the role of a business organization who wants to post surplus food dona
 
 At first glance, the dashboard displays a list of active donations and their current statuses, Community Impact summary, and buttons to create a new donation listing or repost a previous listing. 
 
+When a nonprofit adds an optional volunteer pickup note while scheduling, the note appears on the business donation card to support handoff coordination. It is not repeated on the nonprofit Pickups card.
+
 <p align="center">
     <img src="screenshots/business_dashboard.png" width="850px"></img>
 </p>
