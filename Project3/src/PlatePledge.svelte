@@ -424,6 +424,7 @@
           <button
             type="button"
             class="logout-btn"
+            class:nonprofit-logout={!isBusinessScreen}
             onclick={() => navigateTo('home')}
           >
             Logout ↩
@@ -671,6 +672,14 @@
 
   .logout-btn:hover {
     background: #143326;
+  }
+
+  .logout-btn.nonprofit-logout {
+    background: #D97706;
+  }
+
+  .logout-btn.nonprofit-logout:hover {
+    background: #B45309;
   }
 
   .main-content {

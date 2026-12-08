@@ -85,7 +85,7 @@
 
   .page-heading h1 {
     margin: 0 0 5px;
-    color: #1B4332;
+    color: #1C1917;
     font-size: 21px;
   }
 

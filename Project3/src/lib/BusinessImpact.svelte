@@ -72,7 +72,7 @@
 <style>
   .impact-page { max-width: 1080px; margin: 0 auto; padding: 18px 24px 24px; }
   .page-heading { margin-bottom: 18px; }
-  .page-heading h1 { margin: 0 0 5px; color: #1B4332; font-size: 21px; }
+  .page-heading h1 { margin: 0 0 5px; color: #1C1917; font-size: 21px; }
   .page-heading p { margin: 0; color: #57534E; font-size: 12px; }
   .impact-grid { display: grid; grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr); gap: 20px; align-items: start; }
   .impact-main { display: grid; gap: 16px; }
