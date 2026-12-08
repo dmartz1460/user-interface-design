@@ -11,6 +11,9 @@
     - [Community Impact](#community-impact)
     - [Donation Posting](#donation-posting)
 - [Non-Profit Implementation](#non-profit-implementation)
+    - [Matched Food](#matched-food)
+    - [Pickups](#pickups)
+    - [Needs Profile](#needs-profile)
 - [Donation Tracking](#donation-tracking)
 - [Future Work](#future-work)
 
@@ -21,7 +24,7 @@ This document covers the implementation details that reflect the design decision
 - business role implementation
 - nonprofit role implementation
 
-Future work and the role of AI is also covered in this document.
+Future work is also covered in this document.
 
 ## Svelte Architecture
 
@@ -99,6 +102,8 @@ To enter the Non-Profit section of the application, a user that wants to claim s
 - **Pickups**: list of completed pickups, and a window to manage upcoming pickups
 - **Needs Profile**: selection box for desired food types, used by the matching process
 
+### Matched Food
+
 At first glance, the dashboard displays a list of nearby matched food donations, with a `Review & Claim` button attached to each item. Clicking this button brings up a window with more details and the option to schedule a pickup. This screen also displays upcoming pickups and active needs, pulling basic information from the other two tabs. 
 
 <p align="center">
@@ -108,15 +113,19 @@ At first glance, the dashboard displays a list of nearby matched food donations,
     <img src="screenshots/component_claim.png" width="450px"></img>
 </p>
 
-The `Pickups` tab shows a list of all donations currently in the claim process for the non-profit. Each donation shows it's status and includes a button to move that donation into the next stage of the claim process. Once an item has been claimed, the non-profit must schedule a time for pickup. AFter pickup, the non-profit is asked to confirm the collection before marking that claim as complete, which moves the item down to the Completed Pickups list at the bottom of the page. 
+### Pickups
+
+The `Pickups` tab shows a list of all donations currently in the claim process for the non-profit. Each donation shows it's status and includes a button to move that donation into the next stage of the claim process. Once an item has been claimed, the non-profit must schedule a time for pickup. After pickup, the non-profit is asked to confirm the collection before marking that claim as complete, which moves the item down to the Completed Pickups list at the bottom of the page. 
 
 After claiming, the pickup tile displays a red 24-hour countdown to schedule a pickup. If the countdown expires, the shared donation store releases the claim and returns the donation to Available. Before collection, the nonprofit can unclaim a donation after confirming; this returns the listing to Available and clears its scheduled time and volunteer note. For scheduled pickups, the nonprofit can also edit the pickup time, confirm collection, or confirm an unclaim. Business-removed claimed or scheduled pickups move out of Upcoming Pickups and appear in Completed Pickups with a red Cancelled status.
 
-Business listings define a two-hour pickup window. Nonprofits choose one of four 30-minute arrival slots within that window; seeded active listings use the same format as business-created listings.
+Business listings define a two-hour pickup window. Nonprofits choose one of four 30-minute arrival slots within that window.
 
 <p align="center">
     <img src="screenshots/nonprofit_pickups.png" width="850px"></img>
 </p>
+
+### Needs Profile
 
 The `Needs Profile` tab lets a nonprofit describe the food its pantry can use by selecting produce categories and staples, adding custom food needs, and entering its pantry distribution day and capacity. A live preview shows available business listings that match the current selections. Saving the profile updates the shared data used by the Matched Food screen; custom needs are matched against listing titles and categories.
 
@@ -137,7 +146,8 @@ To alleviate communication overhead between the business and nonprofit associate
 | Pickup Scheduled | Nonprofit clicks `Schedule Pickup Time` and confirms time |
 | Collected | Nonprofit or business clicks `Confirm Collection` |
 | Completed | Business clicks `Close out Donation` or Nonprofit clicks `Mark Completed` |
-| Cancelled | Business removes a claimed or scheduled donation; nonprofit history records the cancellation |
+
+Rather than being marked as `Completed`, a donation may also be marked as `Cancelled`. This can only occur if a nonprofit had claimed a donation that the business later removed.
 
 ## Future Work
 
@@ -146,3 +156,8 @@ The primary features that do not yet exist in the first iteration of the PlatePl
 - Location of the nonprofit or business (used to distance filtering purposes)
 - Initial Needs Profile for a nonprofit
 
+Additional future work could include, but is not limited to:
+- Adding an interactive map for nonprofits to more easily browse local donation matches
+- Adding a proper backend for scalability and refresh-persistence
+- More detailed badges and clear business incentives
+- More targeted business-side UI/UX research

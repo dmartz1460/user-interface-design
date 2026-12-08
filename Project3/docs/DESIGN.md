@@ -19,6 +19,7 @@
     - [Business Experience](#business-experience)
     - [Nonprofit Experience](#nonprofit-experience)
     - [Shared Donation Lifecycle](#shared-donation-lifecycle)
+    - [Claim Scheduling Deadline](#claim-scheduling-deadline)
 - [Business Motivation and Recognition](#business-motivation-and-recognition)
     - [Business Motivations](#business-motivations)
     - [Example Business Impact Panel](#example-business-impact-panel)
@@ -26,10 +27,15 @@
     - [Business Listing Fields](#business-listing-fields)
     - [Nonprofit Profile Fields](#nonprofit-profile-fields)
 - [Project Scope](#project-scope)
+- [Sketches and Mockups](#sketches-and-mockups)
+    - [Initial Sketches](#initial-sketches)
+    - [Sketches Feedback](#sketches-feedback)
+    - [Mockups](#mockups)
+    - [Mockup Feedback](#mockup-feedback)
 
 ## Overview
 
-``PlatePledge`` is a lightweight food-redistribution platform intended to make it easier for local food businesses to donate surplus food and for smaller community organizations to receive and distribute it.
+`PlatePledge` is a lightweight food-redistribution platform intended to make it easier for local food businesses to donate surplus food and for smaller community organizations to receive and distribute it.
 
 Food waste and food insecurity can exist side by side. Restaurants, bakeries, grocery stores, and other food businesses may have safe, usable surplus food, while food pantries, shelters, and community programs need reliable supplies. PlatePledge aims to reduce the practical and administrative friction between those groups.
 
@@ -262,3 +268,32 @@ A donation should be useful and feasible for the recipient, not merely geographi
 
 - Consistent donation statuses
 - A small, realistic seeded dataset
+
+## Sketches and Mockups
+
+### Initial Sketches
+
+Initial sketches can be found in [`initial_sketches.pdf`](/Project3/docs/initial_sketches.pdf). These sketches depicted 9 main screens and popups covering a home page, business dashboard, nonprofit dashboard, and user flows to post and claim donations. Due to limited time for user-centered design and iteration, these sketches were a combination of "sketchy" sketches and more formal vanilla sketches.
+
+### Sketches Feedback
+
+Due to project time constraints, we only presented these sketches to Shannon, the leader of Chester Christian Center Food Pantry who we interviewed earlier. We received several useful pieces of advice, including:
+
+- On the business dashboard, bring some community impact statistics forward so they're not buried behind a menu option. Make it easy for businesses to see their impact and be motivated to continue donating.
+- Similarly, bring forward some features of the `Pickups` and `Needs Profile` tabs to the nonprofit dashboard (`Matched Food`).
+- Allow businesses and nonprofits to keep track of completed donations/pickups.
+- Give businesses a quick and easy way to edit templates.
+
+### Mockups
+
+AI-generated mockups, based on the design documentation of this document and aforementioned sketches, can be found in [`docs/initial_mockups/`](/Project3/docs/initial_mockups/). These mockups were used as a springboard to begin implementation.
+
+### Mockup Feedback
+
+Similar to the sketches, we presented these mockups to Shannon. The feedback was overwhelmingly positive. We received one helpful suggestion:
+
+- Add a way for nonprofits to reschedule, or even cancel, a claimed donation in case something goes wrong and they can no longer accept it/pick it up at the agreed upon time.
+
+This feedback inspired a similar change on the business-side:
+
+- Allow for businesses to rescind donation posts as needed, such as in instances of spoilage.
