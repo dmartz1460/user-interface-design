@@ -12,7 +12,7 @@
   <header class="page-heading">
     <div>
       <h1 id="templates-title">Reusable Listing Templates</h1>
-      <p>Save recurring surplus items so staff can publish a donation in a single click.</p>
+      <p>Save recurring surplus items to prefill a donation listing.</p>
     </div>
     <button class="new-template" type="button" onclick={onNewTemplate}>+ New Template</button>
   </header>

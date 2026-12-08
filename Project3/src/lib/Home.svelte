@@ -89,7 +89,7 @@
           <ul class="role-bullets">
             <li>Set the produce types your pantry needs</li>
             <li>Auto-match with fresh local business posts</li>
-            <li>Claim items &amp; schedule pickups in one step</li>
+            <li>Claim donations, then schedule pickup within 24 hours</li>
           </ul>
 
           <button type="button" class="role-btn btn-nonprofit" onclick={onEnterNonprofit}>
