@@ -349,17 +349,17 @@
     min-width: 178px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
   }
 
   .action-btn {
     min-width: 178px;
-    min-height: 40px;
-    padding: 8px 16px;
+    min-height: 36px;
+    padding: 6px 12px;
     border: 0;
     border-radius: 8px;
     color: #FFFFFF;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
     transition: background-color 0.15s ease;
   }
