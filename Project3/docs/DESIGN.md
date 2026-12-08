@@ -19,6 +19,7 @@
     - [Business Experience](#business-experience)
     - [Nonprofit Experience](#nonprofit-experience)
     - [Shared Donation Lifecycle](#shared-donation-lifecycle)
+    - [Claim Scheduling Deadline](#claim-scheduling-deadline)
 - [Business Motivation and Recognition](#business-motivation-and-recognition)
     - [Business Motivations](#business-motivations)
     - [Example Business Impact Panel](#example-business-impact-panel)
