@@ -25,7 +25,7 @@ Future work and the role of AI is also covered in this document.
 
 ## Svelte Architecture
 
-This PlatePledge prototype is built using Svelte, JavaScript, HTML, and CSS. The `PlatePledge` component manages navigation between the homepage, nonprofit screens, and business screens. Feature screens, Modals, and helper functions are organized as child components under `src/lib/`. Shared data for donations, the nonprofit needs profile, and business templates is held in a writable Svelte store in `src/lib/backend.js`, initialized from `src/lib/mockData.js`.
+This PlatePledge prototype is built using Svelte, JavaScript, HTML, and CSS. The `PlatePledge` component manages navigation between the homepage, nonprofit screens, and business screens. Feature screens, Modals, and helper functions are organized as child components under `src/lib/`. Shared data for donations, the nonprofit needs profile, and business templates is held in a writable Svelte store in `src/lib/backend.js`, initialized from `src/lib/mockData.js`. Changes are shared across screens during a session and reset to the seeded dataset when the page is refreshed.
 
 ## Prototype Navigation and Role Selection
 
@@ -105,6 +105,10 @@ At first glance, the dashboard displays a list of nearby matched food donations,
 </p>
 
 The `Pickups` tab shows a list of all donations currently in the claim process for the non-profit. Each donation shows it's status and includes a button to move that donation into the next stage of the claim process. Once an item has been claimed, the non-profit must schedule a time for pickup. AFter pickup, the non-profit is asked to confirm the collection before marking that claim as complete, which moves the item down to the Completed Pickups list at the bottom of the page. 
+
+After claiming, the pickup tile displays a red 24-hour countdown to schedule a pickup. If the countdown expires, the shared donation store releases the claim and returns the donation to Available. Before collection, the nonprofit can unclaim a donation after confirming; this returns the listing to Available and clears its scheduled time and volunteer note. For scheduled pickups, the nonprofit can also edit the pickup time or confirm an unclaim.
+
+Business listings define a two-hour pickup window. Nonprofits choose one of four 30-minute arrival slots within that window; seeded active listings use the same format as business-created listings.
 
 <p align="center">
     <img src="screenshots/nonprofit_pickups.png" width="850px"></img>

@@ -35,6 +35,16 @@ export function updateDonation(id, changes) {
   }));
 }
 
+export function releaseDonation(id) {
+  updateDonation(id, {
+    status: 'Available',
+    claimedBy: '',
+    claimedAt: null,
+    scheduledSlot: '',
+    volunteerNote: ''
+  });
+}
+
 export function updateProfile(updatedProfile) {
   data.update(($data) => ({
     ...$data,

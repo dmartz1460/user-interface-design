@@ -1,13 +1,16 @@
 <script>
   let {
     donations = [],
+    now = Date.now(),
     onSchedulePickup = () => {},
+    onUnclaim = () => {},
     onConfirmCollection = () => {},
     onCompletePickup = () => {},
     onNavigate = () => {}
   } = $props();
 
   const LIFECYCLE_STEPS = [1, 2, 3, 4, 5];
+  const CLAIM_SCHEDULING_WINDOW_MS = 24 * 60 * 60 * 1000;
 
   const STATUS_META = {
     Claimed: {
@@ -45,13 +48,23 @@
     if (indexStep === currentStep) return activeColor;
     return '#E7E5E4';
   }
+
+  function formatCountdown(remainingMs) {
+    const totalSeconds = Math.ceil(remainingMs / 1000);
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+    return [hours, minutes, seconds]
+      .map((part) => String(part).padStart(2, '0'))
+      .join(':');
+  }
 </script>
 
 <section class="pickups-page" aria-labelledby="pickups-heading">
   <header class="page-header">
     <h1 id="pickups-heading">My Pickups &amp; History</h1>
     <p class="page-subtitle">
-      Track claimed donations, confirm collection, and review past pantry pickups.
+      Track pickups and history. Schedule claimed donations within 24 hours to keep the claim active.
     </p>
   </header>
 
@@ -75,6 +88,12 @@
       <div class="pickup-list">
         {#each upcomingPickups as pickup (pickup.id)}
           {@const meta = STATUS_META[pickup.status]}
+          {@const remainingMs = pickup.status === 'Claimed' && Number.isFinite(pickup.claimedAt)
+            ? Math.min(
+                CLAIM_SCHEDULING_WINDOW_MS,
+                Math.max(0, pickup.claimedAt + CLAIM_SCHEDULING_WINDOW_MS - now)
+              )
+            : 0}
           <article class="pickup-card">
             <div class="pickup-info">
               <div class="title-row">
@@ -108,21 +127,49 @@
 
             <div class="pickup-action">
               {#if pickup.status === 'Pickup Scheduled'}
-                <button
-                  type="button"
-                  class="action-btn btn-confirm"
-                  onclick={() => onConfirmCollection(pickup.id)}
-                >
-                  Confirm Collection ✓
-                </button>
+                <div class="action-group">
+                  <button
+                    type="button"
+                    class="action-btn btn-confirm"
+                    onclick={() => onConfirmCollection(pickup.id)}
+                  >
+                    Confirm Collection ✓
+                  </button>
+                  <button
+                    type="button"
+                    class="action-btn btn-edit"
+                    onclick={() => onSchedulePickup(pickup)}
+                  >
+                    Edit Pickup Time
+                  </button>
+                  <button
+                    type="button"
+                    class="action-btn btn-unclaim"
+                    onclick={() => onUnclaim(pickup.id)}
+                  >
+                    Unclaim Donation
+                  </button>
+                </div>
               {:else if pickup.status === 'Claimed'}
-                <button
-                  type="button"
-                  class="action-btn btn-schedule"
-                  onclick={() => onSchedulePickup(pickup)}
-                >
-                  Schedule Pickup Time
-                </button>
+                <div class="action-group">
+                  <p class="claim-countdown" role="timer" aria-live="off">
+                    Schedule within {formatCountdown(remainingMs)}
+                  </p>
+                  <button
+                    type="button"
+                    class="action-btn btn-schedule"
+                    onclick={() => onSchedulePickup(pickup)}
+                  >
+                    Schedule Pickup Time
+                  </button>
+                  <button
+                    type="button"
+                    class="action-btn btn-unclaim"
+                    onclick={() => onUnclaim(pickup.id)}
+                  >
+                    Unclaim Donation
+                  </button>
+                </div>
               {:else if pickup.status === 'Collected'}
                 <button
                   type="button"
@@ -296,8 +343,24 @@
     color: #78716C;
   }
 
+  .claim-countdown {
+    margin: 0 0 2px;
+    color: #B91C1C;
+    font-size: 11.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
   .pickup-action {
     flex-shrink: 0;
+  }
+
+  .action-group {
+    min-width: 178px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
 
   .action-btn {
@@ -326,6 +389,26 @@
 
   .btn-schedule:hover {
     background: #B45309;
+  }
+
+  .btn-edit {
+    border: 1px solid #D97706;
+    background: #FFFBEB;
+    color: #D97706;
+  }
+
+  .btn-edit:hover {
+    background: #FEF3C7;
+  }
+
+  .btn-unclaim {
+    border: 1px solid #FECACA;
+    background: #FEF2F2;
+    color: #B91C1C;
+  }
+
+  .btn-unclaim:hover {
+    background: #FEE2E2;
   }
 
   .btn-complete {

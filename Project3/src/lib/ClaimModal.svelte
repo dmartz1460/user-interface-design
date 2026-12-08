@@ -14,9 +14,26 @@
   let volunteerNote = $state(untrack(() => donation?.volunteerNote || ''));
   let validationError = $state('');
 
+  function scheduledSlotFor(donationItem) {
+    const scheduledStart = donationItem?.scheduledSlot
+      ?.split(', ')
+      .pop()
+      ?.replace(/\s+(AM|PM)$/i, '')
+      .trim();
+
+    return donationItem?.slots?.find((slot) =>
+      donationItem.scheduledSlot?.endsWith(slot)
+    ) || donationItem?.slots?.find((slot) =>
+      scheduledStart && slot.startsWith(scheduledStart)
+    ) || donationItem?.slots?.[0] || donationItem?.scheduledSlot || donationItem?.windowLabel || '';
+  }
+
   $effect(() => {
     if (donation) {
-      selectedSlot = donation.slots?.[0] || donation.scheduledSlot || donation.windowLabel || '';
+      selectedSlot =
+        donation.status === 'Pickup Scheduled'
+          ? scheduledSlotFor(donation)
+          : donation.slots?.[0] || donation.scheduledSlot || donation.windowLabel || '';
       volunteerNote = donation.volunteerNote || '';
       validationError = '';
     }
@@ -57,10 +74,18 @@
   }
 
   let modalTitle = $derived(
-    donation?.status === 'Claimed' ? 'Schedule Pickup Time' : 'Review & Claim Pickup'
+    donation?.status === 'Pickup Scheduled'
+      ? 'Edit Scheduled Pickup'
+      : donation?.status === 'Claimed'
+        ? 'Schedule Pickup Time'
+        : 'Review & Claim Pickup'
   );
   let submitLabel = $derived(
-    donation?.status === 'Claimed' ? 'Confirm Scheduled Pickup' : 'Confirm Claim & Schedule Pickup'
+    donation?.status === 'Pickup Scheduled'
+      ? 'Update Pickup Time'
+      : donation?.status === 'Claimed'
+        ? 'Confirm Scheduled Pickup'
+        : 'Confirm Claim & Schedule Pickup'
   );
 </script>
 
