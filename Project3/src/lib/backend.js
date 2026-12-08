@@ -35,6 +35,52 @@ export function updateDonation(id, changes) {
   }));
 }
 
+export function releaseDonation(id) {
+  updateDonation(id, {
+    status: 'Available',
+    claimedBy: '',
+    claimedAt: null,
+    scheduledSlot: '',
+    volunteerNote: ''
+  });
+}
+
+export function removeDonation(id) {
+  data.update(($data) => {
+    const donation = $data.donations.find((item) => item.id === id);
+    if (!donation) {
+      throw new Error(`Donation ${id} was not found.`);
+    }
+
+    if (donation.status === 'Available') {
+      return {
+        ...$data,
+        donations: $data.donations.filter((item) => item.id !== id)
+      };
+    }
+
+    if (['Claimed', 'Pickup Scheduled'].includes(donation.status)) {
+      return {
+        ...$data,
+        donations: $data.donations.map((item) =>
+          item.id === id
+            ? {
+                ...item,
+                status: 'Cancelled',
+                cancelledDate: 'Today',
+                claimedAt: null,
+                scheduledSlot: '',
+                volunteerNote: ''
+              }
+            : item
+        )
+      };
+    }
+
+    throw new Error(`Donation ${id} cannot be removed from its current status.`);
+  });
+}
+
 export function updateProfile(updatedProfile) {
   data.update(($data) => ({
     ...$data,

@@ -12,7 +12,7 @@
   <header class="page-heading">
     <div>
       <h1 id="templates-title">Reusable Listing Templates</h1>
-      <p>Save recurring surplus items so staff can publish a donation in a single click.</p>
+      <p>Save recurring surplus items to prefill a donation listing.</p>
     </div>
     <button class="new-template" type="button" onclick={onNewTemplate}>+ New Template</button>
   </header>
@@ -62,8 +62,7 @@
     <div>
       <h2>Keep listings broad — skip item-by-item counting</h2>
       <p>
-        List broad categories and approximate amounts (for example, “5 lbs. Mixed Produce”). PlatePledge matches
-        <br class="desktop-break" /> each listing with nonprofits whose needs and pickup capacity fit.
+        List broad categories and approximate amounts (for example, “5 lbs. Mixed Produce”). PlatePledge matches each listing with nonprofits whose needs and pickup capacity fit.
       </p>
     </div>
   </aside>
@@ -86,7 +85,7 @@
 
   .page-heading h1 {
     margin: 0 0 5px;
-    color: #1B4332;
+    color: #1C1917;
     font-size: 21px;
   }
 

@@ -1,13 +1,16 @@
 <script>
   let {
     donations = [],
+    now = Date.now(),
     onSchedulePickup = () => {},
+    onUnclaim = () => {},
     onConfirmCollection = () => {},
     onCompletePickup = () => {},
     onNavigate = () => {}
   } = $props();
 
   const LIFECYCLE_STEPS = [1, 2, 3, 4, 5];
+  const CLAIM_SCHEDULING_WINDOW_MS = 24 * 60 * 60 * 1000;
 
   const STATUS_META = {
     Claimed: {
@@ -37,7 +40,9 @@
   );
 
   let completedPickups = $derived(
-    donations.filter((item) => item.status === 'Completed')
+    donations.filter((item) =>
+      ['Completed', 'Cancelled'].includes(item.status)
+    )
   );
 
   function segmentColor(indexStep, currentStep, activeColor) {
@@ -45,13 +50,23 @@
     if (indexStep === currentStep) return activeColor;
     return '#E7E5E4';
   }
+
+  function formatCountdown(remainingMs) {
+    const totalSeconds = Math.ceil(remainingMs / 1000);
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+    return [hours, minutes, seconds]
+      .map((part) => String(part).padStart(2, '0'))
+      .join(':');
+  }
 </script>
 
 <section class="pickups-page" aria-labelledby="pickups-heading">
   <header class="page-header">
     <h1 id="pickups-heading">My Pickups &amp; History</h1>
     <p class="page-subtitle">
-      Track claimed donations, confirm collection, and review past pantry pickups.
+      Track pickups and history. Schedule claimed donations within 24 hours to keep the claim active.
     </p>
   </header>
 
@@ -75,6 +90,12 @@
       <div class="pickup-list">
         {#each upcomingPickups as pickup (pickup.id)}
           {@const meta = STATUS_META[pickup.status]}
+          {@const remainingMs = pickup.status === 'Claimed' && Number.isFinite(pickup.claimedAt)
+            ? Math.min(
+                CLAIM_SCHEDULING_WINDOW_MS,
+                Math.max(0, pickup.claimedAt + CLAIM_SCHEDULING_WINDOW_MS - now)
+              )
+            : 0}
           <article class="pickup-card">
             <div class="pickup-info">
               <div class="title-row">
@@ -90,10 +111,6 @@
                 {pickup.instructions || pickup.categoryLabel}
               </p>
 
-              {#if pickup.volunteerNote}
-                <p class="volunteer-note">Volunteer note: {pickup.volunteerNote}</p>
-              {/if}
-
               <div class="progress-bar" aria-label={`Step ${meta.step} of 5`}>
                 {#each LIFECYCLE_STEPS as stepNum}
                   <span
@@ -108,21 +125,49 @@
 
             <div class="pickup-action">
               {#if pickup.status === 'Pickup Scheduled'}
-                <button
-                  type="button"
-                  class="action-btn btn-confirm"
-                  onclick={() => onConfirmCollection(pickup.id)}
-                >
-                  Confirm Collection ✓
-                </button>
+                <div class="action-group">
+                  <button
+                    type="button"
+                    class="action-btn btn-confirm"
+                    onclick={() => onConfirmCollection(pickup.id)}
+                  >
+                    Confirm Collection ✓
+                  </button>
+                  <button
+                    type="button"
+                    class="action-btn btn-edit"
+                    onclick={() => onSchedulePickup(pickup)}
+                  >
+                    Edit Pickup Time
+                  </button>
+                  <button
+                    type="button"
+                    class="action-btn btn-unclaim"
+                    onclick={() => onUnclaim(pickup.id)}
+                  >
+                    Unclaim Donation
+                  </button>
+                </div>
               {:else if pickup.status === 'Claimed'}
-                <button
-                  type="button"
-                  class="action-btn btn-schedule"
-                  onclick={() => onSchedulePickup(pickup)}
-                >
-                  Schedule Pickup Time
-                </button>
+                <div class="action-group">
+                  <p class="claim-countdown" role="timer" aria-live="off">
+                    Schedule within {formatCountdown(remainingMs)}
+                  </p>
+                  <button
+                    type="button"
+                    class="action-btn btn-schedule"
+                    onclick={() => onSchedulePickup(pickup)}
+                  >
+                    Schedule Pickup Time
+                  </button>
+                  <button
+                    type="button"
+                    class="action-btn btn-unclaim"
+                    onclick={() => onUnclaim(pickup.id)}
+                  >
+                    Unclaim Donation
+                  </button>
+                </div>
               {:else if pickup.status === 'Collected'}
                 <button
                   type="button"
@@ -149,11 +194,16 @@
         <p class="history-empty">Completed pickups will appear here.</p>
       {:else}
         {#each completedPickups as item, index (item.id)}
+          {@const isCancelled = item.status === 'Cancelled'}
           <div class="history-row" class:has-border={index > 0}>
             <span class="history-item">{item.title}</span>
             <span class="history-donor">{item.donorName}</span>
-            <span class="history-date">{item.completedDate || 'Completed'}</span>
-            <span class="completed-badge">Completed</span>
+            <span class="history-date">
+              {isCancelled ? item.cancelledDate || 'Cancelled' : item.completedDate || 'Completed'}
+            </span>
+            <span class={isCancelled ? 'cancelled-badge' : 'completed-badge'}>
+              {isCancelled ? 'Cancelled' : 'Completed'}
+            </span>
           </div>
         {/each}
       {/if}
@@ -271,13 +321,6 @@
     color: #57534E;
   }
 
-  .volunteer-note {
-    margin: 0 0 10px;
-    font-size: 11.5px;
-    color: #78350F;
-    font-weight: 600;
-  }
-
   .progress-bar {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 108px));
@@ -296,18 +339,34 @@
     color: #78716C;
   }
 
+  .claim-countdown {
+    margin: 0 0 2px;
+    color: #B91C1C;
+    font-size: 11.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
   .pickup-action {
     flex-shrink: 0;
   }
 
+  .action-group {
+    min-width: 178px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
   .action-btn {
     min-width: 178px;
-    min-height: 40px;
-    padding: 8px 16px;
+    min-height: 36px;
+    padding: 6px 12px;
     border: 0;
     border-radius: 8px;
     color: #FFFFFF;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
     transition: background-color 0.15s ease;
   }
@@ -326,6 +385,26 @@
 
   .btn-schedule:hover {
     background: #B45309;
+  }
+
+  .btn-edit {
+    border: 1px solid #D97706;
+    background: #FFFBEB;
+    color: #D97706;
+  }
+
+  .btn-edit:hover {
+    background: #FEF3C7;
+  }
+
+  .btn-unclaim {
+    border: 1px solid #FECACA;
+    background: #FEF2F2;
+    color: #B91C1C;
+  }
+
+  .btn-unclaim:hover {
+    background: #FEE2E2;
   }
 
   .btn-complete {
@@ -405,6 +484,16 @@
     border-radius: 999px;
     background: #D1FAE5;
     color: #065F46;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .cancelled-badge {
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: #FEF2F2;
+    color: #B91C1C;
     font-size: 11px;
     font-weight: 700;
     text-align: center;

@@ -6,7 +6,9 @@
     templates = [],
     onPost = () => {},
     onQuickPost = () => {},
+    onConfirmCollection = () => {},
     onCompleteDonation = () => {},
+    onRemoveDonation = () => {},
     onNavigate = () => {}
   } = $props();
 
@@ -20,7 +22,11 @@
   };
 
   let businessDonations = $derived(
-    donations.filter((item) => item.donorName === BUSINESS_NAME && item.status !== 'Completed')
+    donations.filter(
+      (item) =>
+        item.donorName === BUSINESS_NAME &&
+        !['Completed', 'Cancelled'].includes(item.status)
+    )
   );
 
   let impact = $derived(computeBusinessImpact(donations, BUSINESS_NAME));
@@ -90,6 +96,9 @@
                 {donation.categoryLabel} • {donation.storage} • {donation.windowLabel}
               {/if}
             </p>
+            {#if donation.volunteerNote}
+              <p class="volunteer-note">Volunteer pickup note: {donation.volunteerNote}</p>
+            {/if}
             <div class="lifecycle" aria-label={`Step ${step} of 5`}>
               {#each [1, 2, 3, 4, 5] as stage}
                 <span class:complete={stage < step} class:current={stage === step}></span>
@@ -97,15 +106,35 @@
             </div>
             <div class="donation-footer">
               <p class="donation-hint">{donationHint(donation)}</p>
-              {#if donation.status === 'Collected'}
-                <button
-                  type="button"
-                  class="closeout-button"
-                  onclick={() => onCompleteDonation(donation.id)}
-                >
-                  Close Out Donation ✓
-                </button>
-              {/if}
+              <div class="donation-actions">
+                {#if donation.status !== 'Collected'}
+                  <button
+                    type="button"
+                    class="remove-donation-button"
+                    onclick={() => onRemoveDonation(donation.id)}
+                  >
+                    Remove Donation
+                  </button>
+                {/if}
+                {#if donation.status === 'Pickup Scheduled'}
+                  <button
+                    type="button"
+                    class="confirm-collection-button"
+                    onclick={() => onConfirmCollection(donation.id)}
+                  >
+                    Confirm Collection ✓
+                  </button>
+                {/if}
+                {#if donation.status === 'Collected'}
+                  <button
+                    type="button"
+                    class="closeout-button"
+                    onclick={() => onCompleteDonation(donation.id)}
+                  >
+                    Close Out Donation ✓
+                  </button>
+                {/if}
+              </div>
             </div>
           </article>
         {/each}
@@ -259,6 +288,17 @@
     font-size: 11px;
   }
 
+  .volunteer-note {
+    margin: -4px 0 10px;
+    padding: 7px 10px;
+    border-left: 3px solid #D97706;
+    border-radius: 4px;
+    background: #FFFBEB;
+    color: #78350F;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
   .lifecycle {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -283,12 +323,20 @@
     gap: 8px;
   }
 
+  .donation-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
   .donation-hint {
     margin: 0;
     color: #78716C;
     font-size: 10px;
   }
 
+  .confirm-collection-button,
   .closeout-button {
     padding: 5px 11px;
     border: 0;
@@ -299,8 +347,27 @@
     font-weight: 700;
   }
 
+  .remove-donation-button {
+    height: 25px;
+    padding: 4px 11px;
+    border: 1px solid #FECACA;
+    border-radius: 7px;
+    background: #FEF2F2;
+    color: #B91C1C;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
   .closeout-button:hover {
     background: #143326;
+  }
+
+  .confirm-collection-button:hover {
+    background: #143326;
+  }
+
+  .remove-donation-button:hover {
+    background: #FEE2E2;
   }
 
   .impact-panel {

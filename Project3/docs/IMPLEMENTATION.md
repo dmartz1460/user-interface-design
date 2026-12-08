@@ -25,7 +25,7 @@ Future work and the role of AI is also covered in this document.
 
 ## Svelte Architecture
 
-This PlatePledge prototype is built using Svelte, JavaScript, HTML, and CSS. The `PlatePledge` component manages navigation between the homepage, nonprofit screens, and business screens. Feature screens, Modals, and helper functions are organized as child components under `src/lib/`. Shared data for donations, the nonprofit needs profile, and business templates is held in a writable Svelte store in `src/lib/backend.js`, initialized from `src/lib/mockData.js`.
+This PlatePledge prototype is built using Svelte, JavaScript, HTML, and CSS. The `PlatePledge` component manages navigation between the homepage, nonprofit screens, and business screens. Feature screens, Modals, and helper functions are organized as child components under `src/lib/`. Shared data for donations, the nonprofit needs profile, and business templates is held in a writable Svelte store in `src/lib/backend.js`, initialized from `src/lib/mockData.js`. Changes are shared across screens during a session and reset to the seeded dataset when the page is refreshed.
 
 ## Prototype Navigation and Role Selection
 
@@ -45,6 +45,10 @@ To enter the role of a business organization who wants to post surplus food dona
 ### Business Dashboard
 
 At first glance, the dashboard displays a list of active donations and their current statuses, Community Impact summary, and buttons to create a new donation listing or repost a previous listing. 
+
+When a nonprofit adds an optional volunteer pickup note while scheduling, the note appears on the business donation card to support handoff coordination. It is not repeated on the nonprofit Pickups card.
+
+Businesses can remove available listings after confirmation. Removing a claimed or scheduled listing cancels it and records it in the nonprofit's Completed Pickups history with a red Cancelled status. For scheduled donations, either the nonprofit or business can confirm collection; the shared status advances to Collected for both sides.
 
 <p align="center">
     <img src="screenshots/business_dashboard.png" width="850px"></img>
@@ -106,6 +110,10 @@ At first glance, the dashboard displays a list of nearby matched food donations,
 
 The `Pickups` tab shows a list of all donations currently in the claim process for the non-profit. Each donation shows it's status and includes a button to move that donation into the next stage of the claim process. Once an item has been claimed, the non-profit must schedule a time for pickup. AFter pickup, the non-profit is asked to confirm the collection before marking that claim as complete, which moves the item down to the Completed Pickups list at the bottom of the page. 
 
+After claiming, the pickup tile displays a red 24-hour countdown to schedule a pickup. If the countdown expires, the shared donation store releases the claim and returns the donation to Available. Before collection, the nonprofit can unclaim a donation after confirming; this returns the listing to Available and clears its scheduled time and volunteer note. For scheduled pickups, the nonprofit can also edit the pickup time, confirm collection, or confirm an unclaim. Business-removed claimed or scheduled pickups move out of Upcoming Pickups and appear in Completed Pickups with a red Cancelled status.
+
+Business listings define a two-hour pickup window. Nonprofits choose one of four 30-minute arrival slots within that window; seeded active listings use the same format as business-created listings.
+
 <p align="center">
     <img src="screenshots/nonprofit_pickups.png" width="850px"></img>
 </p>
@@ -127,8 +135,9 @@ To alleviate communication overhead between the business and nonprofit associate
 | Available | Business publishes a listing |
 | Claimed | Nonprofit clicks `Review & Claim` and confirms claim |
 | Pickup Scheduled | Nonprofit clicks `Schedule Pickup Time` and confirms time |
-| Collected | Nonprofit clicks `Confirm Collection` |
+| Collected | Nonprofit or business clicks `Confirm Collection` |
 | Completed | Business clicks `Close out Donation` or Nonprofit clicks `Mark Completed` |
+| Cancelled | Business removes a claimed or scheduled donation; nonprofit history records the cancellation |
 
 ## Future Work
 

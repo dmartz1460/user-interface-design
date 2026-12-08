@@ -266,7 +266,7 @@
     margin: 0 0 6px;
     font-size: 23px;
     font-weight: 700;
-    color: #1B4332;
+    color: #1C1917;
   }
 
   .page-subtitle {
@@ -502,7 +502,7 @@
 
   .matches-header {
     padding: 14px 18px;
-    background: #1B4332;
+    background: #D97706;
     color: #FFFFFF;
     display: flex;
     align-items: center;
@@ -519,8 +519,8 @@
   .live-badge {
     padding: 4px 11px;
     border-radius: 999px;
-    background: #2D6A4F;
-    color: #D8F3DC;
+    background: #FEF3C7;
+    color: #92400E;
     font-size: 11px;
     font-weight: 700;
   }

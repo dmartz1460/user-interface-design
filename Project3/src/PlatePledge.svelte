@@ -11,6 +11,8 @@
   import BusinessImpact from './lib/BusinessImpact.svelte';
   import PostModal from './lib/PostModal.svelte';
   import DeleteTemplateModal from './lib/DeleteTemplateModal.svelte';
+  import ConfirmUnclaimModal from './lib/ConfirmUnclaimModal.svelte';
+  import ConfirmRemoveDonationModal from './lib/ConfirmRemoveDonationModal.svelte';
   import {
     computeBusinessImpact,
     matchesNeedsProfile,
@@ -23,6 +25,8 @@
     profile,
     saveTemplate,
     templates,
+    removeDonation,
+    releaseDonation,
     updateDonation,
     updateProfile
   } from './lib/backend.js';
@@ -49,6 +53,8 @@
     postModalMode = 'post';
     postTemplate = null;
     deleteTarget = null;
+    unclaimTarget = null;
+    removeTarget = null;
   }
 
   function syncScreenFromHash() {
@@ -74,14 +80,47 @@
   let postModalMode = $state('post');
   let postTemplate = $state(null);
   let deleteTarget = $state(null);
+  let unclaimTarget = $state(null);
+  let removeTarget = $state(null);
   let toastMessage = $state('');
+  let currentTime = $state(Date.now());
   let toastTimer;
 
   onMount(() => {
     syncScreenFromHash();
     window.addEventListener('hashchange', syncScreenFromHash);
 
-    return () => window.removeEventListener('hashchange', syncScreenFromHash);
+    const countdownTimer = setInterval(() => {
+      currentTime = Date.now();
+      const expiredClaims = $donations.filter(
+        (donation) =>
+          donation.status === 'Claimed' &&
+          Number.isFinite(donation.claimedAt) &&
+          currentTime >= donation.claimedAt + 24 * 60 * 60 * 1000
+      );
+
+      if (expiredClaims.length > 0) {
+        expiredClaims.forEach((donation) => {
+          releaseDonation(donation.id);
+          if (scheduleTarget?.id === donation.id) {
+            scheduleTarget = null;
+          }
+          if (removeTarget?.id === donation.id) {
+            removeTarget = null;
+          }
+        });
+        showToast(
+          expiredClaims.length === 1
+            ? 'The pickup scheduling window expired. The donation is available again.'
+            : 'Pickup scheduling windows expired. The donations are available again.'
+        );
+      }
+    }, 1000);
+
+    return () => {
+      window.removeEventListener('hashchange', syncScreenFromHash);
+      clearInterval(countdownTimer);
+    };
   });
 
   const BUSINESS_TABS = [
@@ -273,7 +312,10 @@
   function handleConfirmReviewClaim(id) {
     updateDonation(id, {
       status: 'Claimed',
-      claimedBy: $profile.orgName
+      claimedBy: $profile.orgName,
+      claimedAt: Date.now(),
+      scheduledSlot: '',
+      volunteerNote: ''
     });
     reviewClaimTarget = null;
     showToast('Donation claimed. Schedule a pickup time on Pickups.');
@@ -284,6 +326,24 @@
   }
 
   function handleConfirmSchedule({ id, scheduledSlot, volunteerNote }) {
+    const donation = $donations.find((item) => item.id === id);
+    if (!donation || !['Claimed', 'Pickup Scheduled'].includes(donation.status)) {
+      scheduleTarget = null;
+      showToast('This donation is no longer claimed and cannot be scheduled.');
+      return;
+    }
+
+    if (
+      donation.status === 'Claimed' &&
+      Number.isFinite(donation.claimedAt) &&
+      Date.now() >= donation.claimedAt + 24 * 60 * 60 * 1000
+    ) {
+      releaseDonation(id);
+      scheduleTarget = null;
+      showToast('The pickup scheduling window expired. The donation is available again.');
+      return;
+    }
+
     updateDonation(id, {
       status: 'Pickup Scheduled',
       claimedBy: $profile.orgName,
@@ -294,9 +354,58 @@
     showToast(`Pickup scheduled for ${scheduledSlot}`);
   }
 
+  function openUnclaimConfirmation(id) {
+    unclaimTarget = $donations.find(
+      (donation) =>
+        donation.id === id &&
+        ['Claimed', 'Pickup Scheduled'].includes(donation.status)
+    ) || null;
+  }
+
+  function confirmUnclaimDonation() {
+    if (!unclaimTarget) return;
+    releaseDonation(unclaimTarget.id);
+    unclaimTarget = null;
+    showToast('Donation unclaimed and made available again.');
+  }
+
   function handleConfirmCollection(id) {
+    const donation = $donations.find((item) => item.id === id);
+    if (!donation || donation.status !== 'Pickup Scheduled') {
+      showToast('This donation is no longer scheduled for pickup.');
+      return;
+    }
+
     updateDonation(id, { status: 'Collected' });
     showToast('Collection confirmed.');
+  }
+
+  function openRemoveDonationConfirmation(id) {
+    removeTarget = $donations.find(
+      (donation) =>
+        donation.id === id &&
+        ['Available', 'Claimed', 'Pickup Scheduled'].includes(donation.status)
+    ) || null;
+  }
+
+  function confirmRemoveDonation() {
+    if (!removeTarget) return;
+
+    const donation = $donations.find((item) => item.id === removeTarget.id);
+    if (!donation || !['Available', 'Claimed', 'Pickup Scheduled'].includes(donation.status)) {
+      removeTarget = null;
+      showToast('This donation can no longer be removed.');
+      return;
+    }
+
+    const wasClaimed = ['Claimed', 'Pickup Scheduled'].includes(donation.status);
+    removeDonation(donation.id);
+    removeTarget = null;
+    showToast(
+      wasClaimed
+        ? 'Donation cancelled and added to the nonprofit pickup history.'
+        : 'Donation removed from active listings.'
+    );
   }
 
   function handleCompletePickup(id) {
@@ -356,6 +465,7 @@
           <button
             type="button"
             class="logout-btn"
+            class:nonprofit-logout={!isBusinessScreen}
             onclick={() => navigateTo('home')}
           >
             Logout ↩
@@ -382,7 +492,9 @@
     {:else if activeScreen === 'pickups'}
       <NonprofitPickups
         donations={$donations}
+        now={currentTime}
         onSchedulePickup={openSchedulePickupModal}
+        onUnclaim={openUnclaimConfirmation}
         onConfirmCollection={handleConfirmCollection}
         onCompletePickup={handleCompletePickup}
         onNavigate={navigateTo}
@@ -400,7 +512,9 @@
         templates={$templates}
         onPost={openPostModal}
         onQuickPost={openPostModal}
+        onConfirmCollection={handleConfirmCollection}
         onCompleteDonation={handleCompletePickup}
+        onRemoveDonation={openRemoveDonationConfirmation}
         onNavigate={navigateTo}
       />
     {:else if activeScreen === 'business-templates'}
@@ -458,6 +572,22 @@
       template={deleteTarget}
       onCancel={() => (deleteTarget = null)}
       onConfirm={confirmDeleteTemplate}
+    />
+  {/if}
+
+  {#if unclaimTarget}
+    <ConfirmUnclaimModal
+      donation={unclaimTarget}
+      onCancel={() => (unclaimTarget = null)}
+      onConfirm={confirmUnclaimDonation}
+    />
+  {/if}
+
+  {#if removeTarget}
+    <ConfirmRemoveDonationModal
+      donation={removeTarget}
+      onCancel={() => (removeTarget = null)}
+      onConfirm={confirmRemoveDonation}
     />
   {/if}
 
@@ -593,6 +723,14 @@
 
   .logout-btn:hover {
     background: #143326;
+  }
+
+  .logout-btn.nonprofit-logout {
+    background: #D97706;
+  }
+
+  .logout-btn.nonprofit-logout:hover {
+    background: #B45309;
   }
 
   .main-content {

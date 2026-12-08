@@ -175,8 +175,14 @@ A simple prototype lifecycle could be:
 1.  **Available** --- business has posted the donation.
 2.  **Claimed** --- nonprofit has committed to collect it.
 3.  **Pickup scheduled** --- pickup details have been agreed upon.
-4.  **Collected** --- nonprofit confirms collection.
+4.  **Collected** --- nonprofit or business confirms collection.
 5.  **Completed** --- donation is closed and included in impact reporting.
+
+Businesses can remove an available listing. If a listing has been claimed or scheduled, business removal cancels it and moves it to the nonprofit's pickup history with a Cancelled status.
+
+### Claim Scheduling Deadline
+
+After claiming a donation, the nonprofit has 24 hours to schedule a pickup time. A countdown is shown on the Pickups screen. If no time is scheduled before the deadline, the claim expires automatically and the donation returns to Available so another organization can claim it. A nonprofit may also unclaim an item at any time before collection. For a scheduled pickup, the nonprofit can edit the time or unclaim the donation; unclaiming clears the claim and schedule details.
 
 ## Business Motivation and Recognition
 
