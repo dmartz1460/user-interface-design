@@ -12,6 +12,7 @@
   import PostModal from './lib/PostModal.svelte';
   import DeleteTemplateModal from './lib/DeleteTemplateModal.svelte';
   import ConfirmUnclaimModal from './lib/ConfirmUnclaimModal.svelte';
+  import ConfirmRemoveDonationModal from './lib/ConfirmRemoveDonationModal.svelte';
   import {
     computeBusinessImpact,
     matchesNeedsProfile,
@@ -24,6 +25,7 @@
     profile,
     saveTemplate,
     templates,
+    removeDonation,
     releaseDonation,
     updateDonation,
     updateProfile
@@ -52,6 +54,7 @@
     postTemplate = null;
     deleteTarget = null;
     unclaimTarget = null;
+    removeTarget = null;
   }
 
   function syncScreenFromHash() {
@@ -78,6 +81,7 @@
   let postTemplate = $state(null);
   let deleteTarget = $state(null);
   let unclaimTarget = $state(null);
+  let removeTarget = $state(null);
   let toastMessage = $state('');
   let currentTime = $state(Date.now());
   let toastTimer;
@@ -100,6 +104,9 @@
           releaseDonation(donation.id);
           if (scheduleTarget?.id === donation.id) {
             scheduleTarget = null;
+          }
+          if (removeTarget?.id === donation.id) {
+            removeTarget = null;
           }
         });
         showToast(
@@ -363,8 +370,42 @@
   }
 
   function handleConfirmCollection(id) {
+    const donation = $donations.find((item) => item.id === id);
+    if (!donation || donation.status !== 'Pickup Scheduled') {
+      showToast('This donation is no longer scheduled for pickup.');
+      return;
+    }
+
     updateDonation(id, { status: 'Collected' });
     showToast('Collection confirmed.');
+  }
+
+  function openRemoveDonationConfirmation(id) {
+    removeTarget = $donations.find(
+      (donation) =>
+        donation.id === id &&
+        ['Available', 'Claimed', 'Pickup Scheduled'].includes(donation.status)
+    ) || null;
+  }
+
+  function confirmRemoveDonation() {
+    if (!removeTarget) return;
+
+    const donation = $donations.find((item) => item.id === removeTarget.id);
+    if (!donation || !['Available', 'Claimed', 'Pickup Scheduled'].includes(donation.status)) {
+      removeTarget = null;
+      showToast('This donation can no longer be removed.');
+      return;
+    }
+
+    const wasClaimed = ['Claimed', 'Pickup Scheduled'].includes(donation.status);
+    removeDonation(donation.id);
+    removeTarget = null;
+    showToast(
+      wasClaimed
+        ? 'Donation cancelled and added to the nonprofit pickup history.'
+        : 'Donation removed from active listings.'
+    );
   }
 
   function handleCompletePickup(id) {
@@ -471,7 +512,9 @@
         templates={$templates}
         onPost={openPostModal}
         onQuickPost={openPostModal}
+        onConfirmCollection={handleConfirmCollection}
         onCompleteDonation={handleCompletePickup}
+        onRemoveDonation={openRemoveDonationConfirmation}
         onNavigate={navigateTo}
       />
     {:else if activeScreen === 'business-templates'}
@@ -537,6 +580,14 @@
       donation={unclaimTarget}
       onCancel={() => (unclaimTarget = null)}
       onConfirm={confirmUnclaimDonation}
+    />
+  {/if}
+
+  {#if removeTarget}
+    <ConfirmRemoveDonationModal
+      donation={removeTarget}
+      onCancel={() => (removeTarget = null)}
+      onConfirm={confirmRemoveDonation}
     />
   {/if}
 

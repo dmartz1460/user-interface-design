@@ -175,8 +175,10 @@ A simple prototype lifecycle could be:
 1.  **Available** --- business has posted the donation.
 2.  **Claimed** --- nonprofit has committed to collect it.
 3.  **Pickup scheduled** --- pickup details have been agreed upon.
-4.  **Collected** --- nonprofit confirms collection.
+4.  **Collected** --- nonprofit or business confirms collection.
 5.  **Completed** --- donation is closed and included in impact reporting.
+
+Businesses can remove an available listing. If a listing has been claimed or scheduled, business removal cancels it and moves it to the nonprofit's pickup history with a Cancelled status.
 
 ### Claim Scheduling Deadline
 

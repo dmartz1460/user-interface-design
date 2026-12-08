@@ -40,7 +40,9 @@
   );
 
   let completedPickups = $derived(
-    donations.filter((item) => item.status === 'Completed')
+    donations.filter((item) =>
+      ['Completed', 'Cancelled'].includes(item.status)
+    )
   );
 
   function segmentColor(indexStep, currentStep, activeColor) {
@@ -192,11 +194,16 @@
         <p class="history-empty">Completed pickups will appear here.</p>
       {:else}
         {#each completedPickups as item, index (item.id)}
+          {@const isCancelled = item.status === 'Cancelled'}
           <div class="history-row" class:has-border={index > 0}>
             <span class="history-item">{item.title}</span>
             <span class="history-donor">{item.donorName}</span>
-            <span class="history-date">{item.completedDate || 'Completed'}</span>
-            <span class="completed-badge">Completed</span>
+            <span class="history-date">
+              {isCancelled ? item.cancelledDate || 'Cancelled' : item.completedDate || 'Completed'}
+            </span>
+            <span class={isCancelled ? 'cancelled-badge' : 'completed-badge'}>
+              {isCancelled ? 'Cancelled' : 'Completed'}
+            </span>
           </div>
         {/each}
       {/if}
@@ -477,6 +484,16 @@
     border-radius: 999px;
     background: #D1FAE5;
     color: #065F46;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .cancelled-badge {
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: #FEF2F2;
+    color: #B91C1C;
     font-size: 11px;
     font-weight: 700;
     text-align: center;

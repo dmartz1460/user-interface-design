@@ -48,6 +48,8 @@ At first glance, the dashboard displays a list of active donations and their cur
 
 When a nonprofit adds an optional volunteer pickup note while scheduling, the note appears on the business donation card to support handoff coordination. It is not repeated on the nonprofit Pickups card.
 
+Businesses can remove available listings after confirmation. Removing a claimed or scheduled listing cancels it and records it in the nonprofit's Completed Pickups history with a red Cancelled status. For scheduled donations, either the nonprofit or business can confirm collection; the shared status advances to Collected for both sides.
+
 <p align="center">
     <img src="screenshots/business_dashboard.png" width="850px"></img>
 </p>
@@ -108,7 +110,7 @@ At first glance, the dashboard displays a list of nearby matched food donations,
 
 The `Pickups` tab shows a list of all donations currently in the claim process for the non-profit. Each donation shows it's status and includes a button to move that donation into the next stage of the claim process. Once an item has been claimed, the non-profit must schedule a time for pickup. AFter pickup, the non-profit is asked to confirm the collection before marking that claim as complete, which moves the item down to the Completed Pickups list at the bottom of the page. 
 
-After claiming, the pickup tile displays a red 24-hour countdown to schedule a pickup. If the countdown expires, the shared donation store releases the claim and returns the donation to Available. Before collection, the nonprofit can unclaim a donation after confirming; this returns the listing to Available and clears its scheduled time and volunteer note. For scheduled pickups, the nonprofit can also edit the pickup time or confirm an unclaim.
+After claiming, the pickup tile displays a red 24-hour countdown to schedule a pickup. If the countdown expires, the shared donation store releases the claim and returns the donation to Available. Before collection, the nonprofit can unclaim a donation after confirming; this returns the listing to Available and clears its scheduled time and volunteer note. For scheduled pickups, the nonprofit can also edit the pickup time, confirm collection, or confirm an unclaim. Business-removed claimed or scheduled pickups move out of Upcoming Pickups and appear in Completed Pickups with a red Cancelled status.
 
 Business listings define a two-hour pickup window. Nonprofits choose one of four 30-minute arrival slots within that window; seeded active listings use the same format as business-created listings.
 
@@ -133,8 +135,9 @@ To alleviate communication overhead between the business and nonprofit associate
 | Available | Business publishes a listing |
 | Claimed | Nonprofit clicks `Review & Claim` and confirms claim |
 | Pickup Scheduled | Nonprofit clicks `Schedule Pickup Time` and confirms time |
-| Collected | Nonprofit clicks `Confirm Collection` |
+| Collected | Nonprofit or business clicks `Confirm Collection` |
 | Completed | Business clicks `Close out Donation` or Nonprofit clicks `Mark Completed` |
+| Cancelled | Business removes a claimed or scheduled donation; nonprofit history records the cancellation |
 
 ## Future Work
 
